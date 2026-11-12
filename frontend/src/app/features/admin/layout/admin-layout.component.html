@@ -1,0 +1,104 @@
+<div class="admin-layout">
+
+      <aside class="sidebar">
+        <div class="logo">
+          <div class="logo-icon">🌱</div>
+          <div>
+            <h2>SunuAgri</h2>
+            <span>Administration</span>
+          </div>
+        </div>
+
+        <nav class="menu">
+          <a
+            class="menu-item"
+            routerLink="/admin"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <span>📊</span>
+            <span>Tableau de bord</span>
+          </a>
+
+          <a
+            class="menu-item"
+            routerLink="/admin/agriculteurs"
+            routerLinkActive="active"
+          >
+            <span>👨‍🌾</span>
+            <span>Agriculteurs</span>
+          </a>
+
+          <a
+        class="menu-item"
+        routerLink="/admin/plantes"
+        routerLinkActive="active"
+        >
+            <span>🌱</span>
+            <span>Plantes</span>
+          </a>
+
+          
+        <a
+        class="menu-item"
+        routerLink="/admin/calendriers"
+        routerLinkActive="active"
+        >
+        <span>📅</span>
+        <span>Calendriers culturaux</span>
+        </a>
+
+
+          <a class="menu-item">
+            <span>📍</span>
+            <span>Parcelles</span>
+          </a>
+
+          <a class="menu-item">
+            <span>⚠️</span>
+            <span>Alertes</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a class="menu-item">
+            <span>⚙️</span>
+            <span>Paramètres</span>
+          </a>
+
+          <button class="logout-btn" (click)="deconnexion()">
+            <span>↪</span>
+            <span>Déconnexion</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+
+        <header class="topbar">
+          <div>
+            <h1>{{ titrePage }}</h1>
+            <p>{{ descriptionPage }}</p>
+          </div>
+
+          <div class="admin-profile">
+            <div class="notification">
+              🔔
+              <span class="notification-dot"></span>
+            </div>
+
+            <div class="avatar">A</div>
+
+            <div class="admin-info">
+              <strong>Admin SunuAgri</strong>
+              <span>Administrateur</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="page-content">
+          <router-outlet></router-outlet>
+        </section>
+
+      </main>
+    </div>

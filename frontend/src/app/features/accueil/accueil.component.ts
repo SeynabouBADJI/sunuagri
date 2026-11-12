@@ -1,9 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IonicSharedModule } from '../../shared/ionic-shared.module';
+import { HttpClient } from '@angular/common/http';   // ← AJOUT
 import { Router, RouterLink } from '@angular/router';
 import { Geolocation } from '@capacitor/geolocation';
+import { Capacitor } from '@capacitor/core';
 
+import { IonicSharedModule } from '../../shared/ionic-shared.module';
 import { AuthService } from '../../core/services/auth.service';
 import { WeatherService } from '../../core/services/weather.service';
 
@@ -30,19 +32,20 @@ export class AccueilComponent implements OnInit {
   weatherLoading = true;
   weatherError = false;
 
-  // Position courante (utilisée pour la météo)
+  // Position courante
   latitude: number | null = null;
   longitude: number | null = null;
   positionLabel = 'Localisation...';
 
-  // Coordonnées de Dakar (fallback si la géoloc échoue)
+  // Fallback Dakar
   private readonly DAKAR_LAT = 14.7167;
   private readonly DAKAR_LON = -17.4677;
 
   constructor(
     public auth: AuthService,
     private router: Router,
-    private weatherService: WeatherService
+    private weatherService: WeatherService,
+    private http: HttpClient            // ← AJOUT
   ) {}
 
   ngOnInit(): void {
@@ -53,44 +56,142 @@ export class AccueilComponent implements OnInit {
   // CHARGEMENT DE LA MÉTÉO AVEC GÉOLOCALISATION
   // =========================================================
 
-  private async initMeteo(): Promise<void> {
-    try {
-      // 1. Demander la permission
-      const perm = await Geolocation.checkPermissions();
+  // private async initMeteo(): Promise<void> {
+  //   try {
+  //     const perm = await Geolocation.checkPermissions();
 
+  //     let status = perm.location;
+  //     if (status !== 'granted') {
+  //       const req = await Geolocation.requestPermissions();
+  //       status = req.location;
+  //     }
+
+  //     if (status === 'granted') {
+  //       const pos = await Geolocation.getCurrentPosition({
+  //         enableHighAccuracy: false,
+  //         timeout: 8000,
+  //         maximumAge: 60000
+  //       });
+
+  //       this.latitude = pos.coords.latitude;
+  //       this.longitude = pos.coords.longitude;
+
+  //       // ⭐ NOUVEAU : récupérer le nom de la ville
+  //       this.reverseGeocode(this.latitude, this.longitude);
+
+  //     } else {
+  //       this.latitude = this.DAKAR_LAT;
+  //       this.longitude = this.DAKAR_LON;
+  //       this.positionLabel = 'Dakar (par défaut)';
+  //     }
+  //   } catch (err) {
+  //     console.warn('Géolocalisation indisponible, fallback Dakar', err);
+  //     this.latitude = this.DAKAR_LAT;
+  //     this.longitude = this.DAKAR_LON;
+  //     this.positionLabel = 'Dakar (par défaut)';
+  //   }
+
+  //   this.chargerMeteo();
+  // }
+
+
+  
+private async initMeteo(): Promise<void> {
+  try {
+    let latitude: number;
+    let longitude: number;
+
+    if (Capacitor.isNativePlatform()) {
+      // Application mobile : conserver Capacitor
+      const perm = await Geolocation.checkPermissions();
       let status = perm.location;
+
       if (status !== 'granted') {
         const req = await Geolocation.requestPermissions();
         status = req.location;
       }
 
-      // 2. Récupérer la position si autorisée
-      if (status === 'granted') {
-        const pos = await Geolocation.getCurrentPosition({
-          enableHighAccuracy: false,
-          timeout: 8000,
-          maximumAge: 60000
-        });
-
-        this.latitude = pos.coords.latitude;
-        this.longitude = pos.coords.longitude;
-        this.positionLabel = 'Autour de vous';
-      } else {
-        // Refus → fallback Dakar
-        this.latitude = this.DAKAR_LAT;
-        this.longitude = this.DAKAR_LON;
-        this.positionLabel = 'Dakar (position par défaut)';
+      if (status !== 'granted') {
+        throw new Error('Localisation non autorisée');
       }
-    } catch (err) {
-      // Erreur de géoloc (timeout, GPS off, etc.) → fallback Dakar
-      console.warn('Géolocalisation indisponible, fallback Dakar', err);
-      this.latitude = this.DAKAR_LAT;
-      this.longitude = this.DAKAR_LON;
-      this.positionLabel = 'Dakar (position par défaut)';
+
+      const pos = await Geolocation.getCurrentPosition({
+        enableHighAccuracy: false,
+        timeout: 15000,
+        maximumAge: 60000
+      });
+
+      latitude = pos.coords.latitude;
+      longitude = pos.coords.longitude;
+
+    } else {
+      // Navigateur Web : utiliser la géolocalisation du navigateur
+      const pos = await new Promise<GeolocationPosition>(
+        (resolve, reject) => {
+          navigator.geolocation.getCurrentPosition(resolve, reject, {
+            enableHighAccuracy: false,
+            timeout: 15000,
+            maximumAge: 60000
+          });
+        }
+      );
+
+      latitude = pos.coords.latitude;
+      longitude = pos.coords.longitude;
     }
 
-    // 3. Charger la météo avec la position obtenue
+    this.latitude = latitude;
+    this.longitude = longitude;
+    this.positionLabel = 'Recherche de ta ville...';
+
+    this.reverseGeocode(latitude, longitude);
     this.chargerMeteo();
+
+  } catch (err) {
+    console.error('Erreur de géolocalisation :', err);
+
+    this.latitude = null;
+    this.longitude = null;
+    this.positionLabel = 'Position indisponible';
+    this.weatherLoading = false;
+    this.weatherError = true;
+    this.weatherMessage =
+      'Autorise la localisation pour obtenir la météo de ta position réelle.';
+  }
+}
+
+  // =========================================================
+  // REVERSE GEOCODING (Nominatim OpenStreetMap)
+  // =========================================================
+
+  private reverseGeocode(lat: number, lon: number): void {
+    const url = `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&accept-language=fr`;
+
+    this.http.get<any>(url).subscribe({
+      next: (data) => {
+        const address = data?.address || {};
+
+        // Priorité : city > town > village > municipality > county > state
+        const ville =
+          address.city ||
+          address.town ||
+          address.village ||
+          address.municipality ||
+          address.county ||
+          address.state;
+
+        if (ville) {
+          this.positionLabel = ville;
+          console.log('📍 Localité détectée :', ville);
+        } else {
+          this.positionLabel = 'Position actuelle';
+        }
+      },
+      error: (err) => {
+        console.warn('Reverse geocoding indisponible', err);
+        this.positionLabel = 'Position actuelle';
+      }
+    });
   }
 
   chargerMeteo(): void {
@@ -105,7 +206,6 @@ export class AccueilComponent implements OnInit {
       .getWeather(this.latitude, this.longitude)
       .subscribe({
         next: (data) => {
-          // ⚠️ Double vérification : la réponse peut être malformée
           const current = data?.current;
 
           if (!current) {

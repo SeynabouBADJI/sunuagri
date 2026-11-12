@@ -1,0 +1,227 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+}
+
+.calculateur-content {
+  flex: 1;
+  --background: #f6f8f5;
+  color: #24372b;
+}
+
+/* HEADER (Reprend le style de tes autres pages) */
+.top-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 32px;
+  background: white;
+  border-bottom: 1px solid #e5e9e5;
+}
+
+.home-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #e9f4e9;
+  color: #28613b;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.home-button ion-icon { font-size: 18px; }
+
+.header-divider {
+  width: 1px;
+  height: 30px;
+  background: #e5e9e5;
+}
+
+.brand-title h1 {
+  margin: 0;
+  font-size: 22px;
+  color: #203b2a;
+}
+
+.brand-name {
+  font-size: 10px;
+  font-weight: 800;
+  color: #478158;
+  letter-spacing: 1px;
+}
+
+.header-badge {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f6f8f5;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid #e8eee8;
+}
+
+.badge-icon {
+  width: 36px;
+  height: 36px;
+  background: #e9f4e9;
+  color: #28613b;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.header-badge small { display: block; font-size: 9px; color: #7b887e; font-weight: 700; }
+.header-badge strong { font-size: 12px; color: #28613b; }
+
+/* CONTENEUR */
+.calculateur-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* CARTES */
+.calculateur-card, .resultats {
+  background: white;
+  border: 1px solid #e8eee8;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+h2 { margin: 0 0 8px; font-size: 20px; color: #203b2a; }
+.section-description { margin: 0 0 24px; font-size: 13px; color: #7b887e; }
+
+/* FORMULAIRES */
+.form-group { margin-bottom: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.form-group label { font-size: 13px; font-weight: 700; color: #344c39; }
+
+.input-row { display: flex; gap: 15px; }
+
+.input-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fafcf9;
+  border: 1px solid #dfe7df;
+  border-radius: 10px;
+  padding: 0 14px;
+}
+
+.input-with-icon ion-icon { color: #77857a; font-size: 18px; }
+.input-with-icon input, .input-with-icon select {
+  width: 100%;
+  padding: 14px 0;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  color: #24372b;
+  outline: none;
+}
+
+.unit-select {
+  width: 110px;
+  border: 1px solid #dfe7df;
+  border-radius: 10px;
+  background: #fafcf9;
+  padding: 0 10px;
+  font-size: 14px;
+  color: #24372b;
+  outline: none;
+}
+
+/* BOUTONS */
+.action-buttons { display: flex; gap: 12px; margin-top: 30px; }
+
+.btn-primary, .btn-secondary {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary { background: #28613b; color: white; }
+.btn-primary:hover { background: #1f4a2d; }
+
+.btn-secondary { background: #f0f2ed; color: #526158; }
+.btn-secondary:hover { background: #e2e8e2; }
+
+/* RÉSULTATS */
+.resultat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.resultat-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background: #fafcf9;
+  border: 1px solid #e8eee8;
+  border-radius: 14px;
+}
+
+.res-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.bg-green { background: #e9f4e9; color: #28613b; }
+.bg-blue { background: #e8eef8; color: #3e68a7; }
+.bg-amber { background: #f5eddf; color: #a87926; }
+
+.res-content p { margin: 0 0 5px; font-size: 12px; color: #7b887e; font-weight: 600; }
+.res-content strong { font-size: 22px; color: #203b2a; }
+
+/* AVERTISSEMENT */
+.avertissement {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 25px;
+  padding: 15px;
+  background: #fff8e8;
+  border: 1px solid #f0dfb4;
+  border-radius: 12px;
+  color: #765c2d;
+}
+
+.avertissement ion-icon { font-size: 20px; color: #a87520; flex-shrink: 0; }
+.avertissement p { margin: 0; font-size: 12px; line-height: 1.5; }
+
+/* RESPONSIVE (Mobile) */
+@media (max-width: 768px) {
+  .top-header { padding: 15px 20px; flex-wrap: wrap; }
+  .header-badge { display: none; }
+  .input-row { flex-direction: column; gap: 0; }
+  .resultat-grid { grid-template-columns: 1fr; }
+  .action-buttons { flex-direction: column; }
+  .calculateur-container { padding: 20px 15px; }
+}

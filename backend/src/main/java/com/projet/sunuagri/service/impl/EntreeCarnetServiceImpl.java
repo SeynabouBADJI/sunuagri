@@ -10,6 +10,7 @@ import com.projet.sunuagri.service.EntreeCarnetService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -21,39 +22,36 @@ public class EntreeCarnetServiceImpl implements EntreeCarnetService {
 
     @Override
     public EntreeCarnetDTO creer(EntreeCarnetCreateDTO dto) {
-
         Parcelle parcelle = parcelleRepository
                 .findById(dto.getParcelleId())
-                .orElseThrow(() ->
-                        new RuntimeException("Parcelle introuvable"));
+                .orElseThrow(() -> new RuntimeException("Parcelle introuvable"));
 
         EntreeCarnet entree = new EntreeCarnet();
-
-        entree.setDate(dto.getDate());
-        entree.setType(dto.getType());
+        
+        // Date (si null, on met la date du jour)
+        entree.setDate(dto.getDate() != null ? dto.getDate() : LocalDate.now());
+        
+        // Type (String directement, avec fallback si vide)
+        entree.setType(dto.getType() != null ? dto.getType() : "OBSERVATION");
+        
         entree.setDescription(dto.getDescription());
-        entree.setPhoto(dto.getPhoto());
+        // entree.setPhoto(dto.getPhoto()); // Si le DTO contient une photo
+        
         entree.setParcelle(parcelle);
 
-        return convertirEnDTO(
-                entreeCarnetRepository.save(entree)
-        );
+        return convertirEnDTO(entreeCarnetRepository.save(entree));
     }
 
     @Override
     public EntreeCarnetDTO trouverParId(Long id) {
-
         EntreeCarnet entree = entreeCarnetRepository
                 .findById(id)
-                .orElseThrow(() ->
-                        new RuntimeException("Entrée du carnet introuvable"));
-
+                .orElseThrow(() -> new RuntimeException("Entrée du carnet introuvable"));
         return convertirEnDTO(entree);
     }
 
     @Override
     public List<EntreeCarnetDTO> trouverToutes() {
-
         return entreeCarnetRepository.findAll()
                 .stream()
                 .map(this::convertirEnDTO)
@@ -61,57 +59,38 @@ public class EntreeCarnetServiceImpl implements EntreeCarnetService {
     }
 
     @Override
-    public List<EntreeCarnetDTO> trouverParParcelle(
-            Long parcelleId) {
-
-        return entreeCarnetRepository
-                .findByParcelleId(parcelleId)
+    public List<EntreeCarnetDTO> trouverParParcelle(Long parcelleId) {
+        return entreeCarnetRepository.findByParcelleIdOrderByDateDesc(parcelleId)
                 .stream()
                 .map(this::convertirEnDTO)
                 .toList();
     }
 
     @Override
-    public EntreeCarnetDTO modifier(
-            Long id,
-            EntreeCarnetCreateDTO dto) {
-
+    public EntreeCarnetDTO modifier(Long id, EntreeCarnetCreateDTO dto) {
         EntreeCarnet entree = entreeCarnetRepository
                 .findById(id)
-                .orElseThrow(() ->
-                        new RuntimeException("Entrée du carnet introuvable"));
+                .orElseThrow(() -> new RuntimeException("Entrée introuvable"));
 
-        Parcelle parcelle = parcelleRepository
-                .findById(dto.getParcelleId())
-                .orElseThrow(() ->
-                        new RuntimeException("Parcelle introuvable"));
+        if (dto.getType() != null) {
+            entree.setType(dto.getType());
+        }
+        if (dto.getDescription() != null) {
+            entree.setDescription(dto.getDescription());
+        }
 
-        entree.setDate(dto.getDate());
-        entree.setType(dto.getType());
-        entree.setDescription(dto.getDescription());
-        entree.setPhoto(dto.getPhoto());
-        entree.setParcelle(parcelle);
-
-        return convertirEnDTO(
-                entreeCarnetRepository.save(entree)
-        );
+        return convertirEnDTO(entreeCarnetRepository.save(entree));
     }
 
     @Override
     public void supprimer(Long id) {
-
         if (!entreeCarnetRepository.existsById(id)) {
-            throw new RuntimeException(
-                    "Entrée du carnet introuvable"
-            );
+            throw new RuntimeException("Entrée du carnet introuvable");
         }
-
         entreeCarnetRepository.deleteById(id);
     }
 
-    private EntreeCarnetDTO convertirEnDTO(
-            EntreeCarnet entree) {
-
+    private EntreeCarnetDTO convertirEnDTO(EntreeCarnet entree) {
         return new EntreeCarnetDTO(
                 entree.getId(),
                 entree.getDate(),

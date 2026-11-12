@@ -45,9 +45,10 @@ public class SecurityConfig {
                 .requestMatchers(
                     "/api/auth/login",
                     "/api/auth/register",
-                            "/api/ai/**" , // ← AJOUTER ICI (pour test uniquement)
-                                               "/api/diagnostics/analyser"
-
+                    "/api/calendrier-cultural/**",
+                    "/api/plantes/**",
+                    "/api/maladies/**",
+                    "/api/ai/**"
                 ).permitAll()
 
                 .requestMatchers("/api/admin/**")

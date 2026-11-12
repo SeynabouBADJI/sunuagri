@@ -1,17 +1,24 @@
-
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+
+// ⚠️ IMPORTANT : Importer le module partagé ou les composants Ionic
+import { IonicSharedModule } from '../../../shared/ionic-shared.module';
+
 import {
   AdminStatistiques,
   AdminStatistiquesService
 } from '../../../core/services/admin-statistiques.service';
-import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive],
+  imports: [
+    CommonModule,
+    RouterLink,
+    RouterLinkActive,
+    IonicSharedModule   // ← AJOUTER ÇA
+  ],
   templateUrl: './admin-dashboard.component.html',
   styleUrls: ['./admin-dashboard.component.scss']
 })

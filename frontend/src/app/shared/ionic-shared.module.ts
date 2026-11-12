@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+
 import {
   IonApp,
   IonRouterOutlet,
@@ -14,6 +15,7 @@ import {
   IonItem,
   IonLabel,
   IonList,
+  IonListHeader,
   IonCard,
   IonCardContent,
   IonCardHeader,
@@ -84,6 +86,7 @@ const IONIC_COMPONENTS = [
   IonItem,
   IonLabel,
   IonList,
+  IonListHeader,
   IonCard,
   IonCardContent,
   IonCardHeader,

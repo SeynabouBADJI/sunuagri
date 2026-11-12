@@ -1,0 +1,267 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden; /* Important : empêche le scroll global */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.admin-layout {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  background: #f5f7f4;
+  color: #26352a;
+}
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+.sidebar {
+  width: 250px;
+  height: 100vh;
+  background: #183c28;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 25px 18px;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 8px 30px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.logo-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #8fbc55;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.logo h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.logo span {
+  font-size: 11px;
+  color: #b8c9bb;
+}
+
+.menu {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 14px;
+  border-radius: 9px;
+  color: #cbd8ce;
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.menu-item:hover {
+  background: rgba(255,255,255,.08);
+  color: white;
+}
+
+.menu-item.active {
+  background: #8fbc55;
+  color: white;
+  font-weight: 600;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.logout-btn {
+  border: none;
+  background: transparent;
+  color: #e2b6b6;
+  padding: 13px 14px;
+  border-radius: 9px;
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.logout-btn:hover {
+  background: rgba(255,255,255,.08);
+}
+
+/* =========================================================
+   MAIN CONTENT (Correction ici)
+   ========================================================= */
+.main-content {
+  flex: 1;               /* Prend tout l'espace restant */
+  display: flex;
+  flex-direction: column; /* Pour que le topbar et le contenu s'empilent */
+  height: 100vh;
+  overflow: hidden;       /* Empêche le scroll ici, c'est l'ion-content qui gère */
+}
+
+.topbar {
+  min-height: 90px;
+  background: white;
+  border-bottom: 1px solid #e5e9e5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 38px;
+  flex-shrink: 0;         /* Ne rétrécit pas */
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 25px;
+  color: #183c28;
+}
+
+.topbar p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: #7a857d;
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.notification {
+  position: relative;
+  font-size: 20px;
+  margin-right: 12px;
+}
+
+.notification-dot {
+  position: absolute;
+  top: 1px;
+  right: -1px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d65c5c;
+  border: 2px solid white;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e6f0dc;
+  color: #3c6828;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.admin-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-info strong {
+  font-size: 13px;
+}
+
+.admin-info span {
+  font-size: 11px;
+  color: #8a948d;
+  margin-top: 3px;
+}
+
+/* =========================================================
+   ROUTER OUTLET (Le conteneur des pages enfants)
+   ========================================================= */
+/* =========================================================
+   PAGE CONTENT (Conteneur du router-outlet)
+   ========================================================= */
+.page-content {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;          /* Ajouté */
+  flex-direction: column; /* Ajouté */
+  min-height: 0;          /* Crucial */
+}
+
+/* On cible le composant injecté (app-dashboard, app-plantes...) */
+.page-content > *:not(router-outlet) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+/* Et on force son ion-content à prendre l'espace */
+.page-content > *:not(router-outlet) > ion-content {
+  flex: 1;
+  --overflow: auto;
+}
+
+
+@media (max-width: 750px) {
+  .sidebar {
+    width: 70px;
+    padding: 20px 10px;
+  }
+
+  .logo div:not(.logo-icon),
+  .menu-item span:last-child,
+  .logout-btn span:last-child {
+    display: none;
+  }
+
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .topbar {
+    padding: 15px 20px;
+  }
+
+  .topbar h1 {
+    font-size: 19px;
+  }
+
+  .admin-info {
+    display: none;
+  }
+}

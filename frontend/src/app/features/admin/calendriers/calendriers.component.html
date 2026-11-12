@@ -1,0 +1,244 @@
+
+<div class="calendriers-page">
+
+  <!-- EN-TÊTE -->
+  <div class="page-heading">
+    <div>
+      <h2>Calendriers culturaux 🌾</h2>
+      <p>Gérez les périodes de semis et de récolte des cultures.</p>
+    </div>
+
+    <button class="btn-primary" (click)="ouvrirFormulaire()">
+      <span>＋</span> Ajouter un calendrier
+    </button>
+  </div>
+
+  <!-- STATISTIQUES -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon green">📅</div>
+      <div>
+        <span>Total des calendriers</span>
+        <strong>{{ calendriers.length }}</strong>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon amber">🌱</div>
+      <div>
+        <span>Cultures référencées</span>
+        <strong>{{ calendriers.length }}</strong>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon blue">🌧️</div>
+      <div>
+        <span>Saison d'hivernage</span>
+        <strong>
+        {{ nombreHivernage }}    
+    </strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- LISTE DES CALENDRIERS -->
+  <div class="content-panel">
+
+    <div class="panel-heading">
+      <div>
+        <h3>Liste des calendriers</h3>
+        <p>Consultez les périodes culturales enregistrées.</p>
+      </div>
+
+      <div class="search-box">
+        <span>🔎</span>
+        <input
+          type="search"
+          [(ngModel)]="recherche"
+          placeholder="Rechercher une culture..."
+          aria-label="Rechercher une culture"
+        />
+      </div>
+    </div>
+
+    <!-- TABLEAU -->
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Culture</th>
+            <th>Période de semis</th>
+            <th>Période de récolte</th>
+            <th>Durée (jours)</th>
+            <th>Saison</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let calendrier of calendriersFiltres">
+            <td>
+              <div class="culture-cell">
+                <div class="culture-icon">🌱</div>
+                <strong>{{ calendrier.plante }}</strong>
+              </div>
+            </td>
+
+            <td>{{ calendrier.periodeSemis }}</td>
+            <td>{{ calendrier.periodeRecolte }}</td>
+            <td>{{ calendrier.duree }} jours</td>
+
+            <td>
+              <span
+                class="season-badge"
+                [class.hivernage]="calendrier.saison === 'Hivernage'"
+              >
+                {{ calendrier.saison }}
+              </span>
+            </td>
+
+            <td>
+              <button
+                type="button"
+                class="btn-delete"
+                (click)="supprimer(calendrier.id)"
+                [attr.aria-label]="'Supprimer le calendrier de ' + calendrier.plante"
+                title="Supprimer"
+              >
+                🗑️
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="calendriersFiltres.length === 0">
+            <td colspan="6" class="empty-state">
+              Aucun calendrier trouvé.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-footer">
+      {{ calendriersFiltres.length }}
+      calendrier(s) affiché(s)
+    </div>
+  </div>
+
+  <!-- FORMULAIRE D'AJOUT -->
+  <div class="modal-backdrop" *ngIf="afficherFormulaire">
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="form-title"
+    >
+      <div class="modal-header">
+        <div>
+          <h3 id="form-title">Nouveau calendrier</h3>
+          <p>Renseignez les informations de la culture.</p>
+        </div>
+
+        <button
+          type="button"
+          class="btn-close"
+          (click)="fermerFormulaire()"
+          aria-label="Fermer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form #formulaire="ngForm" (ngSubmit)="enregistrer()">
+
+        <div class="form-group">
+          <label for="plante">Nom de la culture *</label>
+          <input
+            id="plante"
+            name="plante"
+            type="text"
+            [(ngModel)]="nouveauCalendrier.plante"
+            placeholder="Ex. : Tomate"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="semis">Période de semis *</label>
+            <input
+              id="semis"
+              name="semis"
+              type="text"
+              [(ngModel)]="nouveauCalendrier.periodeSemis"
+              placeholder="Ex. : Juin - Juillet"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="recolte">Période de récolte *</label>
+            <input
+              id="recolte"
+              name="recolte"
+              type="text"
+              [(ngModel)]="nouveauCalendrier.periodeRecolte"
+              placeholder="Ex. : Septembre - Octobre"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="duree">Durée du cycle (jours) *</label>
+            <input
+              id="duree"
+              name="duree"
+              type="number"
+              min="1"
+              [(ngModel)]="nouveauCalendrier.duree"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="saison">Saison culturale *</label>
+            <select
+              id="saison"
+              name="saison"
+              [(ngModel)]="nouveauCalendrier.saison"
+              required
+            >
+              <option value="Hivernage">Hivernage</option>
+              <option value="Saison fraîche">Saison fraîche</option>
+              <option value="Saison chaude">Saison chaude</option>
+              <option value="Toute l'année">Toute l'année</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="button"
+            class="btn-secondary"
+            (click)="fermerFormulaire()"
+          >
+            Annuler
+          </button>
+
+          <button
+            type="submit"
+            class="btn-primary"
+            [disabled]="formulaire.invalid"
+          >
+            Enregistrer
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+</div>

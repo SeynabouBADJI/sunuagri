@@ -13,6 +13,10 @@ public class ParcelleCreateDTO {
     @Positive
     private Double superficie;
 
+    @NotBlank(message = "La culture est obligatoire")
+    private String culture;
+
+
     @NotBlank
     private String localisation;
 

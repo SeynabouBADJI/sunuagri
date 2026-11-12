@@ -1,0 +1,145 @@
+<ion-content class="calculateur-content">
+  
+  <!-- HEADER -->
+  <header class="top-header">
+    <button class="home-button" routerLink="/accueil">
+      <ion-icon name="home-outline"></ion-icon>
+      <span>Accueil</span>
+    </button>
+
+    <div class="header-divider"></div>
+
+    <div class="brand-title">
+      <span class="brand-name">SUNUAGRI</span>
+      <h1>Calculateur agricole</h1>
+    </div>
+
+    <div class="header-badge">
+      <div class="badge-icon">
+        <ion-icon name="calculator-outline"></ion-icon>
+      </div>
+      <div>
+        <small>OUTIL</small>
+        <strong>CALCUL</strong>
+      </div>
+    </div>
+  </header>
+    
+  <div class="calculateur-container">
+
+    <!-- CARTE DES PARAMÈTRES -->
+    <section class="calculateur-card">
+      <h2>Paramètres de la parcelle</h2>
+      <p class="section-description">
+        Renseignez les informations pour estimer vos besoins en semences.
+      </p>
+
+      <!-- CULTURE -->
+      <div class="form-group">
+        <label>Culture</label>
+        <div class="input-with-icon">
+          <ion-icon name="leaf-outline"></ion-icon>
+          <select [(ngModel)]="cultureSelectionnee" (change)="changerCulture()">
+            <option *ngFor="let culture of cultures" [value]="culture.nom">
+              {{ culture.nom }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <!-- SUPERFICIE -->
+      <div class="form-group">
+        <label>Superficie de la parcelle</label>
+        <div class="input-row">
+          <div class="input-with-icon">
+            <ion-icon name="resize-outline"></ion-icon>
+            <input type="number" min="0.01" [(ngModel)]="superficie" placeholder="Ex. 100">
+          </div>
+          <select class="unit-select" [(ngModel)]="uniteSuperficie">
+            <option value="m2">m²</option>
+            <option value="ha">Hectares</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ESPACEMENTS -->
+      <div class="input-row">
+        <div class="form-group">
+          <label>Entre plants (m)</label>
+          <div class="input-with-icon">
+            <ion-icon name="navigate-outline"></ion-icon>
+            <input type="number" min="0.01" step="0.05" [(ngModel)]="espacementPlants">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Entre rangées (m)</label>
+          <div class="input-with-icon">
+            <ion-icon name="grid-outline"></ion-icon>
+            <input type="number" min="0.01" step="0.05" [(ngModel)]="espacementRang">
+          </div>
+        </div>
+      </div>
+
+      <!-- SEMENCES -->
+      <div class="form-group">
+        <label>Semences par poquet</label>
+        <div class="input-with-icon">
+          <ion-icon name="nutrition-outline"></ion-icon>
+          <input type="number" min="1" step="1" [(ngModel)]="semencesParPoquet">
+        </div>
+      </div>
+
+      <!-- BOUTON -->
+      <div class="action-buttons">
+        <button class="btn-primary" (click)="calculer()">
+          <ion-icon name="calculator-outline"></ion-icon>
+          Calculer
+        </button>
+        <button class="btn-secondary" (click)="reinitialiser()">
+          <ion-icon name="refresh-outline"></ion-icon>
+          Réinitialiser
+        </button>
+      </div>
+    </section>
+
+    <!-- CARTE DES RÉSULTATS -->
+    <section class="resultats" *ngIf="resultatCalcule">
+      <h2>Résultats estimés</h2>
+
+      <div class="resultat-grid">
+        <div class="resultat-card">
+          <div class="res-icon bg-green"><ion-icon name="leaf-outline"></ion-icon></div>
+          <div class="res-content">
+            <p>Nombre de plants</p>
+            <strong>{{ nombrePlants | number }}</strong>
+          </div>
+        </div>
+
+        <div class="resultat-card">
+          <div class="res-icon bg-blue"><ion-icon name="grid-outline"></ion-icon></div>
+          <div class="res-content">
+            <p>Plants par hectare</p>
+            <strong>{{ nombrePlantsParHectare | number }}</strong>
+          </div>
+        </div>
+
+        <div class="resultat-card">
+          <div class="res-icon bg-amber"><ion-icon name="nutrition-outline"></ion-icon></div>
+          <div class="res-content">
+            <p>Semences (graines)</p>
+            <strong>{{ nombreSemences | number }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="avertissement">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        <p>
+          Estimation théorique. Les pertes au semis, la germination 
+          et les particularités de la culture peuvent modifier les quantités.
+        </p>
+      </div>
+    </section>
+
+  </div>
+</ion-content>

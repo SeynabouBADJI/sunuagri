@@ -26,6 +26,10 @@ public class Parcelle {
     @Positive(message = "La superficie doit etre positive")
     private Double superficie;
 
+    @NotBlank(message = "La culture est obligatoire")
+    private String culture;
+
+
     @NotBlank(message = "La localisation est obligatoire")
     private String localisation;
 

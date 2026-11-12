@@ -1,181 +1,225 @@
+```html
 <ion-content class="parcelles-content" [fullscreen]="true">
 
-<!-- =========================
-     HEADER
-     ========================= -->
+  <!-- HEADER -->
+  <div class="parcelles-header">
 
-<div class="parcelles-header">
+    <div class="header-left">
 
-  <!-- Retour vers l'accueil -->
-  <div class="header-left">
+      <button
+        class="home-button"
+        routerLink="/accueil"
+        type="button">
 
-    <button
-      class="home-button"
-      routerLink="/accueil"
-      type="button">
+        <ion-icon name="home-outline"></ion-icon>
+        <span>Accueil</span>
 
-      <ion-icon name="home-outline"></ion-icon>
+      </button>
 
-      <span>Accueil</span>
+      <div class="header-divider"></div>
 
-    </button>
+      <div class="header-title">
+        <span class="header-label">SUNUAGRI</span>
+        <h1>Mes parcelles</h1>
+      </div>
 
+    </div>
 
-    <div class="header-divider"></div>
+    <div class="header-page-icon">
 
+      <div class="page-icon-circle">
+        <ion-icon name="leaf-outline"></ion-icon>
+      </div>
 
-    <div class="header-title">
-
-      <span class="header-label">
-        SUNUAGRI
-      </span>
-
-      <h1>
-        Mes parcelles
-      </h1>
+      <div class="page-icon-text">
+        <span>GESTION</span>
+        <strong>DES TERRES</strong>
+      </div>
 
     </div>
 
   </div>
 
 
-  <!-- Identité de la page -->
-  <div class="header-page-icon">
-
-    <div class="page-icon-circle">
-      <ion-icon name="leaf-outline"></ion-icon>
-    </div>
-
-    <div class="page-icon-text">
-      <span>GESTION</span>
-      <strong>DES TERRES</strong>
-    </div>
-
-  </div>
-
-</div>
-
-
-  <!-- =========================
-       INTRODUCTION
-       ========================= -->
+  <!-- INTRODUCTION -->
   <section class="parcelles-intro">
-    <span class="section-label"> GESTION DES TERRES</span>
-    <h2>Suis tes parcelles <span>en un coup d'œil</span></h2>
-    <p> Retrouve la superficie, la localisation et les informationsde chacune de tes parcelles.</p>
+
+    <span class="section-label">GESTION DES TERRES</span>
+
+    <h2>
+      Suis tes parcelles
+      <span>en un coup d'œil</span>
+    </h2>
+
+    <p>
+      Retrouve la superficie, la localisation et les informations
+      de chacune de tes parcelles.
+    </p>
+
   </section>
-  <!-- =========================
-       MESSAGE D'ERREUR
-       ========================= -->
-  <div
-    class="error-message" *ngIf="erreur">
+
+
+  <!-- ERREUR -->
+  <div class="error-message" *ngIf="erreur">
+
     <ion-icon name="alert-circle-outline"></ion-icon>
     <span>{{ erreur }}</span>
+
   </div>
-  <!-- =========================
-       STATISTIQUES
-       ========================= -->
+
+
+  <!-- STATISTIQUES -->
   <div class="stats-row">
+
     <div class="stat-card">
+
       <div class="stat-icon">
         <ion-icon name="grid-outline"></ion-icon>
       </div>
+
       <div class="stat-content">
-        <span class="stat-value"> {{ totalParcelles }} </span>
-        <span class="stat-label"> Parcelles </span>
+        <span class="stat-value">{{ totalParcelles }}</span>
+        <span class="stat-label">Parcelles</span>
       </div>
+
     </div>
+
     <div class="stat-card">
+
       <div class="stat-icon">
         <ion-icon name="resize-outline"></ion-icon>
       </div>
+
       <div class="stat-content">
-        <span class="stat-value"> {{ totalSuperficie }} </span>
-        <span class="stat-label"> Hectares au total </span>
+        <span class="stat-value">{{ totalSuperficie }}</span>
+        <span class="stat-label">Hectares au total</span>
       </div>
+
     </div>
+
   </div>
-  <!-- =========================
-       BOUTON AJOUTER
-       ========================= -->
-  <div class="add-parcelle-container">
+
+
+  <!-- ACTIONS PRINCIPALES -->
+  <div class="parcelle-toolbar">
+
     <button
       class="add-parcelle-button"
       type="button"
       (click)="ouvrirAjout()">
+
       <ion-icon name="add-circle-outline"></ion-icon>
-      <span> Ajouter une parcelle </span>
+      <span>Ajouter une parcelle</span>
+
     </button>
+
   </div>
-  <!-- =========================
-       CHARGEMENT
-       ========================= -->
+
+
+  <!-- LISTE DES PARCELLES -->
   <section class="parcelles-list">
+
+    <!-- CHARGEMENT -->
     <ng-container *ngIf="chargement">
-      <div class="parcelle-card skeleton" *ngFor="let i of [1, 2, 3]"></div>
+
+      <div
+        class="parcelle-card skeleton"
+        *ngFor="let i of [1, 2, 3]">
+      </div>
+
     </ng-container>
-    <!-- =========================
-         LISTE DES PARCELLES
-         ========================= -->
+
+
+    <!-- CARTES -->
     <div
       class="parcelle-card"
       *ngFor="let parcelle of parcelles">
 
-      <!-- Partie supérieure -->
+      <!-- PARTIE SUPÉRIEURE -->
       <div class="parcelle-top">
+
         <div class="parcelle-icon">
           <ion-icon name="leaf-outline"></ion-icon>
         </div>
+
         <div class="parcelle-titre">
-          <h3> {{ parcelle.nom }} </h3>
-          <p> <ion-icon name="location-outline"></ion-icon> {{ parcelle.localisation }}</p>
+
+          <h3>{{ parcelle.nom }}</h3>
+
+          <p>
+            <ion-icon name="location-outline"></ion-icon>
+            {{ parcelle.localisation }}
+          </p>
+
         </div>
+
         <div class="parcelle-superficie">
-          <strong> {{ parcelle.superficie }}</strong>
+          <strong>{{ parcelle.superficie }}</strong>
           <span>ha</span>
         </div>
+
       </div>
-      <!-- Notes -->
+
+
+      <!-- NOTES DE LA PARCELLE -->
       <div
         class="parcelle-notes"
         *ngIf="parcelle.notes">
+
         <ion-icon name="information-circle-outline"></ion-icon>
-        <span> {{ parcelle.notes }} </span>
+        <span>{{ parcelle.notes }}</span>
+
       </div>
-      <!-- Footer -->
+
+
+      <!-- FOOTER -->
       <div class="parcelle-footer">
 
         <div class="parcelle-localisation">
 
           <ion-icon name="location-outline"></ion-icon>
 
-          <span>
-            {{ parcelle.localisation }}
-          </span>
+          <span>{{ parcelle.localisation }}</span>
 
         </div>
 
 
+        <!-- ACTIONS -->
         <div class="parcelle-actions">
 
-          <!-- Modifier -->
+          <!-- CARNET DE CHAMP -->
+          <button
+            type="button"
+            class="action-button"
+            (click)="ouvrirCarnet(parcelle)"
+            title="Carnet de champ"
+            aria-label="Ouvrir le carnet de champ">
+
+            <ion-icon name="book-outline"></ion-icon>
+
+          </button>
+
+
+          <!-- MODIFIER -->
           <button
             type="button"
             class="action-button edit"
             (click)="ouvrirModification(parcelle)"
-            title="Modifier">
+            title="Modifier"
+            aria-label="Modifier la parcelle">
 
             <ion-icon name="create-outline"></ion-icon>
 
           </button>
 
 
-          <!-- Supprimer -->
+          <!-- SUPPRIMER -->
           <button
             type="button"
             class="action-button delete"
             (click)="supprimerParcelle(parcelle)"
-            title="Supprimer">
+            title="Supprimer"
+            aria-label="Supprimer la parcelle">
 
             <ion-icon name="trash-outline"></ion-icon>
 
@@ -188,22 +232,16 @@
     </div>
 
 
-    <!-- =========================
-         AUCUNE PARCELLE
-         ========================= -->
+    <!-- AUCUNE PARCELLE -->
     <div
       class="empty-state"
       *ngIf="!chargement && !parcelles.length">
 
       <div class="empty-icon">
-
         <ion-icon name="leaf-outline"></ion-icon>
-
       </div>
 
-      <h3>
-        Aucune parcelle
-      </h3>
+      <h3>Aucune parcelle</h3>
 
       <p>
         Tu n'as pas encore enregistré de parcelle.
@@ -216,7 +254,7 @@
 
 
   <!-- =====================================================
-       MODAL AJOUT / MODIFICATION PARCELLE
+       MODALE AJOUT / MODIFICATION PARCELLE
        ===================================================== -->
 
   <ion-modal
@@ -235,8 +273,7 @@
 
           <ion-buttons slot="end">
 
-            <ion-button
-              (click)="fermerModal()">
+            <ion-button (click)="fermerModal()">
 
               <ion-icon
                 name="close-outline"
@@ -254,47 +291,36 @@
 
       <ion-content class="ion-padding modal-content">
 
-
-        <!-- Introduction modal -->
+        <!-- INTRODUCTION -->
         <div class="modal-intro">
 
           <div class="modal-icon">
-
             <ion-icon name="leaf-outline"></ion-icon>
-
           </div>
 
           <div>
 
             <h2>
-              {{ modeEdition
-                ? 'Modifier ta parcelle'
-                : 'Ajouter une parcelle' }}
+              {{ modeEdition ? 'Modifier ta parcelle' : 'Ajouter une parcelle' }}
             </h2>
 
-            <p>
-              Renseigne les informations de ta parcelle.
-            </p>
+            <p>Renseigne les informations de ta parcelle.</p>
 
           </div>
 
         </div>
 
 
-        <!-- =========================
-             FORMULAIRE
-             ========================= -->
+        <!-- FORMULAIRE -->
         <form
           class="parcelle-form"
           (ngSubmit)="enregistrerParcelle()">
 
-
-          <!-- Nom -->
+          <!-- NOM -->
           <div class="form-group">
 
             <label for="nom">
-              Nom de la parcelle
-              <span>*</span>
+              Nom de la parcelle <span>*</span>
             </label>
 
             <div class="input-container">
@@ -314,12 +340,11 @@
           </div>
 
 
-          <!-- Superficie -->
+          <!-- SUPERFICIE -->
           <div class="form-group">
 
             <label for="superficie">
-              Superficie
-              <span>*</span>
+              Superficie <span>*</span>
             </label>
 
             <div class="input-container">
@@ -336,21 +361,65 @@
                 step="0.01"
                 required />
 
-              <span class="input-unit">
-                ha
-              </span>
+              <span class="input-unit">ha</span>
+
+            </div>
+
+          </div>
+
+          
+          <!-- CULTURE PRINCIPALE -->
+          <div class="form-group">
+
+            <label for="culture">
+              Culture principale <span>*</span>
+            </label>
+
+            <div class="input-container">
+
+              <ion-icon name="leaf-outline"></ion-icon>
+
+              <select
+                id="culture"
+                name="culture"
+                [(ngModel)]="culture"
+                required>
+
+                <option value="" disabled>
+                  Sélectionner une culture
+                </option>
+                <option
+                  *ngFor="let nomCulture of culturesDisponibles"
+                  [value]="nomCulture"
+                >
+                {{ nomCulture }}
+                </option>
+
+                <option value="Tomate">Tomate</option>
+                <option value="Pomme de terre">Pomme de terre</option>
+                <option value="Oignon">Oignon</option>
+                <option value="Maïs">Maïs</option>
+                <option value="Arachide">Arachide</option>
+                <option value="Riz">Riz</option>
+                <option value="Mil">Mil</option>
+                <option value="Sorgho">Sorgho</option>
+                <option value="Sésame">Sésame</option>
+                <option value="Poivron">Poivron</option>
+                <option value="Autre">Autre</option>
+
+              </select>
 
             </div>
 
           </div>
 
 
-          <!-- Localisation -->
+
+          <!-- LOCALISATION -->
           <div class="form-group">
 
             <label for="localisation">
-              Localisation
-              <span>*</span>
+              Localisation <span>*</span>
             </label>
 
             <div class="input-container">
@@ -369,47 +438,42 @@
 
           </div>
 
-          <!-- Position GPS -->
-<div class="form-group">
 
-  <label>
-    Position de la parcelle
-  </label>
-
-  <button
-    type="button"
-    class="gps-button"
-    (click)="obtenirPosition()">
-
-    <ion-icon name="navigate-outline"></ion-icon>
-
-    <span>
-      Utiliser ma position actuelle
-    </span>
-
-  </button>
-
-  <div
-    class="gps-status"
-    *ngIf="latitude !== null && longitude !== null">
-
-    <ion-icon name="checkmark-circle-outline"></ion-icon>
-
-    <span>
-      Position GPS enregistrée
-    </span>
-
-  </div>
-
-</div>  
-
-
-          <!-- Notes -->
+          <!-- GPS -->
           <div class="form-group">
 
-            <label for="notes">
-              Notes
-            </label>
+            <label>Position de la parcelle</label>
+
+            <button
+              type="button"
+              class="gps-button"
+              (click)="obtenirPosition()">
+
+              <ion-icon name="navigate-outline"></ion-icon>
+              <span>Utiliser ma position actuelle</span>
+
+            </button>
+
+            <div
+              class="gps-status"
+              *ngIf="latitude !== null && longitude !== null">
+
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+
+              <span>
+                Position GPS enregistrée :
+                {{ latitude }}, {{ longitude }}
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <!-- NOTES -->
+          <div class="form-group">
+
+            <label for="notes">Notes</label>
 
             <div class="textarea-container">
 
@@ -420,7 +484,7 @@
                 name="notes"
                 [(ngModel)]="notes"
                 rows="4"
-                placeholder="Ajoute des informations supplémentaires sur cette parcelle...">
+                placeholder="Informations supplémentaires sur cette parcelle...">
               </textarea>
 
             </div>
@@ -428,23 +492,19 @@
           </div>
 
 
-          <!-- Informations -->
+          <!-- INFORMATION -->
           <div class="form-info">
 
             <ion-icon name="information-circle-outline"></ion-icon>
 
             <p>
-              Les champs marqués d'un
-              <strong>*</strong>
-              sont obligatoires.
+              Les champs marqués d'un <strong>*</strong> sont obligatoires.
             </p>
 
           </div>
 
 
-          <!-- =========================
-               ACTIONS
-               ========================= -->
+          <!-- ACTIONS DU FORMULAIRE -->
           <div class="form-actions">
 
             <button
@@ -456,22 +516,17 @@
 
             </button>
 
-
             <button
               type="submit"
               class="save-button"
               [disabled]="chargement">
 
               <ion-icon
-                [name]="modeEdition
-                  ? 'checkmark-circle-outline'
-                  : 'add-circle-outline'">
+                [name]="modeEdition ? 'checkmark-circle-outline' : 'add-circle-outline'">
               </ion-icon>
 
               <span>
-                {{ modeEdition
-                  ? 'Enregistrer'
-                  : 'Ajouter la parcelle' }}
+                {{ modeEdition ? 'Enregistrer' : 'Ajouter la parcelle' }}
               </span>
 
             </button>
@@ -486,4 +541,214 @@
 
   </ion-modal>
 
+
+
+  <!-- =====================================================
+       MODALE CARNET DE CHAMP
+       ===================================================== -->
+
+  <ion-modal
+    [isOpen]="carnetOuvert"
+    (didDismiss)="fermerCarnet()">
+
+    <ng-template>
+
+      <ion-header class="ion-no-border">
+
+        <ion-toolbar>
+
+          <ion-title>Carnet de champ</ion-title>
+
+          <ion-buttons slot="end">
+
+            <ion-button (click)="fermerCarnet()">
+
+              <ion-icon
+                name="close-outline"
+                slot="icon-only">
+              </ion-icon>
+
+            </ion-button>
+
+          </ion-buttons>
+
+        </ion-toolbar>
+
+      </ion-header>
+
+
+      <ion-content class="ion-padding">
+
+        <!-- INFORMATIONS DE LA PARCELLE -->
+        <div class="modal-intro">
+
+          <div class="modal-icon">
+            <ion-icon name="book-outline"></ion-icon>
+          </div>
+
+          <div>
+
+            <h2>{{ parcelleSelectionnee?.nom }}</h2>
+
+            <p>{{ parcelleSelectionnee?.localisation }}</p>
+
+            <p *ngIf="parcelleSelectionnee">
+              {{ culturesActuelles(parcelleSelectionnee.id) }}
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- FORMULAIRE D'ENTRÉE -->
+        <form (ngSubmit)="validerEntree()">
+
+          <ion-item>
+
+            <ion-select
+              label="Type d'activité"
+              labelPlacement="stacked"
+              name="typeEntree"
+              [(ngModel)]="nouveauType"
+              interface="popover">
+
+              <ion-select-option value="OBSERVATION">
+                Observation
+              </ion-select-option>
+
+              <ion-select-option value="IRRIGATION">
+                Irrigation
+              </ion-select-option>
+
+              <ion-select-option value="TRAITEMENT">
+                Traitement
+              </ion-select-option>
+
+              <ion-select-option value="RECOLTE">
+                Récolte
+              </ion-select-option>
+
+            </ion-select>
+
+          </ion-item>
+
+
+          <ion-item>
+
+            <ion-textarea
+              label="Description"
+              labelPlacement="stacked"
+              name="descriptionEntree"
+              [(ngModel)]="nouvelleDescription"
+              placeholder="Décris tes activités dans cette parcelle..."
+              [autoGrow]="true"
+              required>
+            </ion-textarea>
+
+          </ion-item>
+
+
+          <ion-button
+            type="submit"
+            expand="block"
+            class="ion-margin-top"
+            [disabled]="!nouvelleDescription.trim()">
+
+            <ion-icon
+              [name]="entreeEnEdition ? 'checkmark-outline' : 'add-outline'"
+              slot="start">
+            </ion-icon>
+
+            {{ entreeEnEdition ? 'Enregistrer les modifications' : 'Ajouter une entrée' }}
+
+          </ion-button>
+
+
+          <ion-button
+            *ngIf="entreeEnEdition"
+            type="button"
+            expand="block"
+            fill="outline"
+            (click)="annulerEdition()">
+
+            Annuler la modification
+
+          </ion-button>
+
+        </form>
+
+
+        <!-- HISTORIQUE -->
+        <ion-list class="ion-margin-top">
+
+          <ion-list-header>
+            <ion-label>Historique des activités</ion-label>
+          </ion-list-header>
+
+          <ion-item *ngFor="let entree of entreesCarnet">
+
+            <ion-label>
+
+              <h3>{{ entree.type }}</h3>
+
+              <p>{{ entree.date }}</p>
+
+              <p>{{ entree.description }}</p>
+
+            </ion-label>
+
+            <ion-button
+              type="button"
+              fill="clear"
+              slot="end"
+              (click)="modifierEntree(entree)"
+              aria-label="Modifier l'entrée">
+
+              <ion-icon name="create-outline"></ion-icon>
+
+            </ion-button>
+
+            <ion-button
+              type="button"
+              fill="clear"
+              color="danger"
+              slot="end"
+              (click)="supprimerEntree(entree)"
+              aria-label="Supprimer l'entrée">
+
+              <ion-icon name="trash-outline"></ion-icon>
+
+            </ion-button>
+
+          </ion-item>
+
+        </ion-list>
+
+
+        <!-- CARNET VIDE -->
+        <div
+          *ngIf="!entreesCarnet.length"
+          class="empty-state ion-text-center ion-padding">
+
+          <div class="empty-icon">
+            <ion-icon name="book-outline"></ion-icon>
+          </div>
+
+          <h3>Aucune activité enregistrée</h3>
+
+          <p>
+            Ajoute une observation, un arrosage, un traitement
+            ou une récolte pour commencer ton carnet.
+          </p>
+
+        </div>
+
+      </ion-content>
+
+    </ng-template>
+
+  </ion-modal>
+
 </ion-content>
+```

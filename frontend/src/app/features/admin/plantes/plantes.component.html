@@ -1,0 +1,143 @@
+<ion-content class="plantes-content">
+    
+  <div class="page-header">
+    <div>
+      <h1>Gestion des plantes</h1>
+      <p>Ajouter, modifier et gérer les plantes disponibles sur SunuAgri.</p>
+    </div>
+    <button class="primary-button" (click)="ouvrirAjout()">
+      <ion-icon name="add-outline"></ion-icon>
+      Ajouter une plante
+    </button>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon"><ion-icon name="leaf-outline"></ion-icon></div>
+      <div>
+        <span class="stat-label">Total des plantes</span>
+        <strong>{{ nombrePlantes }}</strong>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><ion-icon name="grid-outline"></ion-icon></div>
+      <div>
+        <span class="stat-label">Catégories</span>
+        <strong>{{ nombreCategories }}</strong>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><ion-icon name="calendar-outline"></ion-icon></div>
+      <div>
+        <span class="stat-label">Cultures d'hivernage</span>
+        <strong>{{ nombreHivernage }}</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="catalogue-section">
+    <div class="catalogue-heading">
+      <div>
+        <h2>Catalogue des plantes</h2>
+        <p>Consultez et gérez les plantes.</p>
+      </div>
+      <div class="search-box">
+        <ion-icon name="search-outline"></ion-icon>
+        <input type="text" placeholder="Rechercher..." [(ngModel)]="recherche">
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Nom scientifique</th>
+            <th>Catégorie</th>
+            <th>Saison</th>
+            <th>Durée</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let plante of plantesFiltrees">
+            <td>
+              <div class="plant-name">
+                <div class="plant-icon"><ion-icon name="leaf-outline"></ion-icon></div>
+                <strong>{{ plante.nom }}</strong>
+              </div>
+            </td>
+            <td><em>{{ plante.nomScientifique }}</em></td>
+            <td><span class="category-badge">{{ plante.categorie }}</span></td>
+            <td><span class="season-badge" [class.hivernage]="plante.saison === 'Hivernage'">{{ plante.saison }}</span></td>
+            <td>{{ plante.duree }} jours</td>
+            <td>
+              <div class="actions">
+                <button class="icon-button edit" (click)="ouvrirEdition(plante)"><ion-icon name="create-outline"></ion-icon></button>
+                <button class="icon-button delete" (click)="supprimerPlante(plante)"><ion-icon name="trash-outline"></ion-icon></button>
+              </div>
+            </td>
+          </tr>
+          <tr *ngIf="plantesFiltrees.length === 0">
+            <td colspan="6" class="empty-state">
+              <ion-icon name="leaf-outline"></ion-icon>
+              <h3>Aucune plante trouvée</h3>
+              <p>Essayez de modifier votre recherche.</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MODALE -->
+  <ion-modal [isOpen]="modalOuvert" (didDismiss)="fermerModal()">
+    <ng-template>
+      <ion-content class="modal-content ion-padding">
+        <div class="modal-intro">
+          <div class="modal-plant-icon"><ion-icon name="leaf-outline"></ion-icon></div>
+          <div>
+            <h2>{{ modeEdition ? 'Modifier la plante' : 'Ajouter une plante' }}</h2>
+            <p>Remplissez les informations ci-dessous.</p>
+          </div>
+        </div>
+
+        <form class="plant-form" (ngSubmit)="enregistrerPlante()">
+          <div class="form-group">
+            <label>Nom de la plante</label>
+            <input type="text" [(ngModel)]="formulaire.nom" name="nom" required>
+          </div>
+          <div class="form-group">
+            <label>Nom scientifique</label>
+            <input type="text" [(ngModel)]="formulaire.nomScientifique" name="nomScientifique">
+          </div>
+          <div class="form-group">
+            <label>Catégorie</label>
+            <input type="text" [(ngModel)]="formulaire.categorie" name="categorie" required>
+          </div>
+          <div class="form-group">
+            <label>Saison de culture</label>
+            <select [(ngModel)]="formulaire.saison" name="saison" required>
+              <option value="Hivernage">Hivernage</option>
+              <option value="Contre-saison">Contre-saison</option>
+              <option value="Toute l'année">Toute l'année</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Durée du cycle (jours)</label>
+            <input type="number" [(ngModel)]="formulaire.duree" name="duree" required>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea [(ngModel)]="formulaire.description" name="description" rows="3"></textarea>
+          </div>
+          
+          <div class="form-actions">
+            <button type="button" class="cancel-button" (click)="fermerModal()">Annuler</button>
+            <button type="submit" class="primary-button">Enregistrer</button>
+          </div>
+        </form>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

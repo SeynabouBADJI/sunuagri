@@ -1,9 +1,14 @@
 package com.projet.sunuagri.entity;
 
-public enum TypeAlerte {
+// public enum TypeAlerte {
 
-    MALADIE,
-    METEO,
-    CULTURE,
-    AUTRE
+//     MALADIE,
+//     METEO,
+//     CULTURE,
+//     AUTRE
+// }
+
+public enum TypeAlerte {
+    METEOROLOGIQUE,
+    PHYTOSANITAIRE
 }

@@ -1,3 +1,4 @@
+
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -5,9 +6,11 @@ import { IonicSharedModule } from '../../shared/ionic-shared.module';
 import { RouterLink } from '@angular/router';
 
 import { Parcelle } from '../../core/models/parcelle.model';
+
 import { ParcelleService } from '../../core/services/parcelle.service';
 import { AuthService } from '../../core/services/auth.service';
 import { EntreeCarnet } from '../../core/models/entree-carnet.model';
+import { EntreeCarnetService } from '../../core/services/entree-carnet.service';
 
 @Component({
   selector: 'app-parcelles',
@@ -28,7 +31,6 @@ export class ParcellesComponent implements OnInit {
   // ============================================================
 
   parcelles: Parcelle[] = [];
-
   chargement = false;
   erreur = '';
 
@@ -42,12 +44,27 @@ export class ParcellesComponent implements OnInit {
 
   modalOuvert = false;
   modeEdition = false;
-
   parcelleSelectionnee: Parcelle | null = null;
 
   // Formulaire parcelle
   nom = '';
   superficie: number | null = null;
+  culture = '';
+
+  culturesDisponibles: string[] = [
+    'Tomate',
+    'Pomme de terre',
+    'Oignon',
+    'Maïs',
+    'Arachide',
+    'Riz',
+    'Mil',
+    'Sorgho',
+    'Sésame',
+    'Poivron',
+    'Autre'
+  ];
+
   localisation = '';
   notes = '';
   latitude: number | null = null;
@@ -57,12 +74,10 @@ export class ParcellesComponent implements OnInit {
   // CARNET
   // ============================================================
 
+  carnetOuvert = false;
   entreesCarnet: EntreeCarnet[] = [];
-
   entreeEnEdition: EntreeCarnet | null = null;
-
   nouveauType: EntreeCarnet['type'] = 'OBSERVATION';
-
   nouvelleDescription = '';
 
   // ============================================================
@@ -71,7 +86,8 @@ export class ParcellesComponent implements OnInit {
 
   constructor(
     private parcelleService: ParcelleService,
-    private authService: AuthService
+    private authService: AuthService,
+    private entreeCarnetService: EntreeCarnetService
   ) {}
 
   // ============================================================
@@ -79,59 +95,20 @@ export class ParcellesComponent implements OnInit {
   // ============================================================
 
   ngOnInit(): void {
-
-  console.log('===== PARCELLES =====');
-
-  console.log(
-    'Token :',
-    this.authService.getToken()
-  );
-
-  console.log(
-    'Utilisateur courant :',
-    this.authService.utilisateurCourant()
-  );
-
-  console.log(
-    'Est connecté :',
-    this.authService.estConnecte()
-  );
-
-  this.chargerParcelles();
-}
+    this.chargerParcelles();
+  }
 
   // ============================================================
   // CHARGER LES PARCELLES
   // ============================================================
 
   chargerParcelles(): void {
+    const utilisateur = this.authService.utilisateurCourant();
 
-  console.log('--- chargement des parcelles ---');
-
-  const utilisateur =
-    this.authService.utilisateurCourant();
-
-  console.log(
-    'Utilisateur récupéré :',
-    utilisateur
-  );
-
-  if (!utilisateur) {
-
-    console.log(
-      '❌ Aucun utilisateur dans AuthService'
-    );
-
-    this.erreur =
-      'Vous devez être connecté pour voir vos parcelles.';
-
-    return;
-  }
-
-  console.log(
-    '✅ Utilisateur connecté, ID =',
-    utilisateur.id
-  );
+    if (!utilisateur) {
+      this.erreur = 'Vous devez être connecté pour voir vos parcelles.';
+      return;
+    }
 
     this.chargement = true;
     this.erreur = '';
@@ -139,29 +116,16 @@ export class ParcellesComponent implements OnInit {
     this.parcelleService
       .getParcellesParUtilisateur(utilisateur.id)
       .subscribe({
-
         next: (parcelles) => {
-
           this.parcelles = parcelles;
-
           this.calculerStatistiques();
-
           this.chargement = false;
         },
-
         error: (err) => {
-
-          console.error(
-            'Erreur chargement parcelles :',
-            err
-          );
-
-          this.erreur =
-            'Impossible de charger vos parcelles.';
-
+          console.error('Erreur chargement parcelles :', err);
+          this.erreur = 'Impossible de charger vos parcelles.';
           this.chargement = false;
         }
-
       });
   }
 
@@ -170,19 +134,14 @@ export class ParcellesComponent implements OnInit {
   // ============================================================
 
   calculerStatistiques(): void {
+    this.totalParcelles = this.parcelles.length;
 
-    this.totalParcelles =
-      this.parcelles.length;
+    this.totalSuperficie = this.parcelles.reduce(
+      (total, parcelle) => total + Number(parcelle.superficie),
+      0
+    );
 
-    this.totalSuperficie =
-      this.parcelles.reduce(
-        (total, parcelle) =>
-          total + Number(parcelle.superficie),
-        0
-      );
-
-    this.totalSuperficie =
-      Number(this.totalSuperficie.toFixed(2));
+    this.totalSuperficie = Number(this.totalSuperficie.toFixed(2));
   }
 
   // ============================================================
@@ -190,20 +149,18 @@ export class ParcellesComponent implements OnInit {
   // ============================================================
 
   ouvrirAjout(): void {
-
     this.modeEdition = false;
-
     this.parcelleSelectionnee = null;
 
     this.nom = '';
     this.superficie = null;
+    this.culture = '';
     this.localisation = '';
     this.notes = '';
     this.latitude = null;
     this.longitude = null;
 
     this.erreur = '';
-
     this.modalOuvert = true;
   }
 
@@ -212,232 +169,161 @@ export class ParcellesComponent implements OnInit {
   // ============================================================
 
   ouvrirModification(parcelle: Parcelle): void {
-
+    console.log('Parcelle sélectionnée :', parcelle);
     this.modeEdition = true;
-
     this.parcelleSelectionnee = parcelle;
 
     this.nom = parcelle.nom;
     this.superficie = parcelle.superficie;
+    this.culture = parcelle.culture ?? '';
     this.localisation = parcelle.localisation;
     this.notes = parcelle.notes ?? '';
     this.latitude = parcelle.latitude ?? null;
     this.longitude = parcelle.longitude ?? null;
 
     this.erreur = '';
-
     this.modalOuvert = true;
   }
 
   // ============================================================
-  // FERMER MODAL PARCELLE
+  // FERMER LA MODAL
   // ============================================================
 
   fermerModal(): void {
     this.modalOuvert = false;
   }
 
+  // ============================================================
+  // POSITION GPS
+  // ============================================================
 
-  // ============================================================
-  // Obtenir Position
-  // ============================================================
   obtenirPosition(): void {
-
-  if (!navigator.geolocation) {
-
-    this.erreur =
-      'La géolocalisation n’est pas disponible sur cet appareil.';
-
-    return;
-  }
-
-  this.erreur = '';
-
-  navigator.geolocation.getCurrentPosition(
-
-    (position) => {
-
-      this.latitude =
-        position.coords.latitude;
-
-      this.longitude =
-        position.coords.longitude;
-
-      console.log(
-        '📍 Position GPS récupérée :',
-        this.latitude,
-        this.longitude
-      );
-    },
-
-    (error) => {
-
-      console.error(
-        'Erreur géolocalisation :',
-        error
-      );
-
-      switch (error.code) {
-
-        case error.PERMISSION_DENIED:
-          this.erreur =
-            'La permission de localisation a été refusée.';
-          break;
-
-        case error.POSITION_UNAVAILABLE:
-          this.erreur =
-            'La position actuelle est indisponible.';
-          break;
-
-        case error.TIMEOUT:
-          this.erreur =
-            'La récupération de la position a pris trop de temps.';
-          break;
-
-        default:
-          this.erreur =
-            'Impossible de récupérer votre position.';
-      }
-    },
-
-    {
-      enableHighAccuracy: true,
-      timeout: 10000,
-      maximumAge: 0
+    if (!navigator.geolocation) {
+      this.erreur =
+        'La géolocalisation n\'est pas disponible sur cet appareil.';
+      return;
     }
-  );
-}
+
+    this.erreur = '';
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        this.latitude = position.coords.latitude;
+        this.longitude = position.coords.longitude;
+
+        console.log(
+          'Position GPS récupérée :',
+          this.latitude,
+          this.longitude
+        );
+      },
+      (error) => {
+        console.error('Erreur géolocalisation :', error);
+
+        switch (error.code) {
+          case error.PERMISSION_DENIED:
+            this.erreur =
+              'La permission de localisation a été refusée.';
+            break;
+
+          case error.POSITION_UNAVAILABLE:
+            this.erreur =
+              'La position actuelle est indisponible.';
+            break;
+
+          case error.TIMEOUT:
+            this.erreur =
+              'La récupération de la position a pris trop de temps.';
+            break;
+
+          default:
+            this.erreur =
+              'Impossible de récupérer votre position.';
+        }
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 0
+      }
+    );
+  }
 
   // ============================================================
   // ENREGISTRER UNE PARCELLE
   // ============================================================
 
   enregistrerParcelle(): void {
-
-    const utilisateur =
-      this.authService.utilisateurCourant();
+    const utilisateur = this.authService.utilisateurCourant();
 
     if (!utilisateur) {
-
-      this.erreur =
-        'Vous devez être connecté.';
-
+      this.erreur = 'Vous devez être connecté.';
       return;
     }
 
     if (
       !this.nom.trim() ||
       this.superficie === null ||
+      !Number.isFinite(Number(this.superficie)) ||
       this.superficie <= 0 ||
+      !this.culture ||
       !this.localisation.trim()
     ) {
-
       this.erreur =
         'Veuillez remplir correctement les champs obligatoires.';
-
       return;
     }
 
     const parcelle: Parcelle = {
+    id: this.modeEdition && this.parcelleSelectionnee
+      ? this.parcelleSelectionnee.id
+      : 0,
 
-  id:
-    this.parcelleSelectionnee?.id ?? 0,
+    utilisateurId: utilisateur.id,
 
-  nom:
-    this.nom.trim(),
-
-  superficie:
-    this.superficie,
-
-  localisation:
-    this.localisation.trim(),
-
-  notes:
-    this.notes.trim(),
-
-  latitude:
-    this.latitude ?? undefined,
-
-  longitude:
-    this.longitude ?? undefined,
-
-  utilisateurId:
-    utilisateur.id
-};
+    nom: this.nom.trim(),
+    superficie: this.superficie,
+    culture: this.culture,
+    localisation: this.localisation.trim(),
+    latitude: this.latitude ?? undefined,
+    longitude: this.longitude ?? undefined,
+    notes: this.notes.trim()
+  };
 
     this.chargement = true;
+    this.erreur = '';
 
-    // ----------------------------------------------------------
-    // MODIFICATION
-    // ----------------------------------------------------------
+    if (this.modeEdition && this.parcelleSelectionnee) {
 
-    if (
-      this.modeEdition &&
-      this.parcelleSelectionnee
-    ) {
-
+      // MODIFICATION
       this.parcelleService
-        .modifierParcelle(
-          this.parcelleSelectionnee.id,
-          parcelle
-        )
+        .modifierParcelle(this.parcelleSelectionnee.id, parcelle)
         .subscribe({
-
           next: () => {
-
             this.fermerModal();
-
             this.chargerParcelles();
           },
-
           error: (err) => {
-
-            console.error(
-              'Erreur modification :',
-              err
-            );
-
-            this.erreur =
-              'Impossible de modifier la parcelle.';
-
+            console.error('Erreur modification :', err);
+            this.erreur = 'Impossible de modifier la parcelle.';
             this.chargement = false;
           }
-
         });
 
-    }
+    } else {
 
-    // ----------------------------------------------------------
-    // AJOUT
-    // ----------------------------------------------------------
-
-    else {
-
-      this.parcelleService
-        .ajouterParcelle(parcelle)
-        .subscribe({
-
-          next: () => {
-
-            this.fermerModal();
-
-            this.chargerParcelles();
-          },
-
-          error: (err) => {
-
-            console.error(
-              'Erreur ajout :',
-              err
-            );
-
-            this.erreur =
-              'Impossible d\'ajouter la parcelle.';
-
-            this.chargement = false;
-          }
-
-        });
+      // AJOUT
+      this.parcelleService.ajouterParcelle(parcelle).subscribe({
+        next: () => {
+          this.fermerModal();
+          this.chargerParcelles();
+        },
+        error: (err) => {
+          console.error('Erreur ajout :', err);
+          this.erreur = 'Impossible d\'ajouter la parcelle.';
+          this.chargement = false;
+        }
+      });
     }
   }
 
@@ -446,241 +332,178 @@ export class ParcellesComponent implements OnInit {
   // ============================================================
 
   supprimerParcelle(parcelle: Parcelle): void {
+    if (!parcelle.id) return;
 
-    if (!parcelle.id) {
-      return;
-    }
-
-    const confirmation =
-      confirm(
-        `Voulez-vous vraiment supprimer "${parcelle.nom}" ?`
-      );
-
-    if (!confirmation) {
+    if (!confirm(`Voulez-vous vraiment supprimer "${parcelle.nom}" ?`)) {
       return;
     }
 
     this.chargement = true;
 
-    this.parcelleService
-      .supprimerParcelle(parcelle.id)
+    this.parcelleService.supprimerParcelle(parcelle.id).subscribe({
+      next: () => this.chargerParcelles(),
+      error: (err) => {
+        console.error('Erreur suppression :', err);
+        this.erreur = 'Impossible de supprimer la parcelle.';
+        this.chargement = false;
+      }
+    });
+  }
+
+  // ============================================================
+  // CARNET : OUVRIR
+  // ============================================================
+
+  ouvrirCarnet(parcelle: Parcelle): void {
+    this.parcelleSelectionnee = parcelle;
+    this.entreeEnEdition = null;
+    this.nouveauType = 'OBSERVATION';
+    this.nouvelleDescription = '';
+    this.entreesCarnet = [];
+    this.carnetOuvert = true;
+
+    if (parcelle.id) {
+      this.entreeCarnetService
+        .getEntreesParParcelle(parcelle.id)
+        .subscribe({
+          next: (entrees) => {
+            this.entreesCarnet = entrees;
+          },
+          error: (err) => {
+            console.error('Erreur chargement carnet :', err);
+            this.entreesCarnet = [];
+          }
+        });
+    }
+  }
+
+  // ============================================================
+  // CARNET : FERMER
+  // ============================================================
+
+  fermerCarnet(): void {
+    this.carnetOuvert = false;
+    this.annulerEdition();
+  }
+
+  // ============================================================
+  // CARNET : AJOUTER / MODIFIER UNE ENTRÉE
+  // ============================================================
+
+  validerEntree(): void {
+    if (
+      !this.nouvelleDescription.trim() ||
+      !this.parcelleSelectionnee
+    ) {
+      return;
+    }
+
+    const entreeData: any = {
+      date: new Date().toISOString().split('T')[0],
+      type: this.nouveauType,
+      description: this.nouvelleDescription.trim(),
+      parcelleId: this.parcelleSelectionnee.id
+    };
+
+    if (this.entreeEnEdition) {
+
+      // MODIFICATION
+      this.entreeCarnetService
+        .modifierEntree(this.entreeEnEdition.id, entreeData)
+        .subscribe({
+          next: () => this.rafraichirCarnet(),
+          error: (err) =>
+            console.error('Erreur modification carnet :', err)
+        });
+
+    } else {
+
+      // AJOUT
+      this.entreeCarnetService
+        .ajouterEntree(entreeData)
+        .subscribe({
+          next: () => this.rafraichirCarnet(),
+          error: (err) =>
+            console.error('Erreur ajout carnet :', err)
+        });
+    }
+  }
+
+  // ============================================================
+  // RAFRAÎCHIR LE CARNET
+  // ============================================================
+
+  private rafraichirCarnet(): void {
+    if (this.parcelleSelectionnee?.id) {
+      this.entreeCarnetService
+        .getEntreesParParcelle(this.parcelleSelectionnee.id)
+        .subscribe({
+          next: (entrees) => {
+            this.entreesCarnet = entrees;
+          },
+          error: (err) => {
+            console.error('Erreur rafraîchissement carnet :', err);
+          }
+        });
+    }
+
+    this.annulerEdition();
+  }
+
+  // ============================================================
+  // CARNET : MODIFIER UNE ENTRÉE
+  // ============================================================
+
+  modifierEntree(entree: EntreeCarnet): void {
+    this.entreeEnEdition = entree;
+    this.nouveauType = entree.type;
+    this.nouvelleDescription = entree.description;
+  }
+
+  // ============================================================
+  // CARNET : ANNULER UNE ÉDITION
+  // ============================================================
+
+  annulerEdition(): void {
+    this.entreeEnEdition = null;
+    this.nouveauType = 'OBSERVATION';
+    this.nouvelleDescription = '';
+  }
+
+  // ============================================================
+  // CARNET : SUPPRIMER UNE ENTRÉE
+  // ============================================================
+
+  supprimerEntree(entree: EntreeCarnet): void {
+    if (!confirm('Voulez-vous supprimer cette entrée du carnet ?')) {
+      return;
+    }
+
+    this.entreeCarnetService
+      .supprimerEntree(entree.id)
       .subscribe({
-
-        next: () => {
-
-          this.chargerParcelles();
-        },
-
-        error: (err) => {
-
-          console.error(
-            'Erreur suppression :',
-            err
-          );
-
-          this.erreur =
-            'Impossible de supprimer la parcelle.';
-
-          this.chargement = false;
-        }
-
+        next: () => this.rafraichirCarnet(),
+        error: (err) =>
+          console.error('Erreur suppression carnet :', err)
       });
   }
 
   // ============================================================
-  // OUVRIR LE CARNET D'UNE PARCELLE
-  // ============================================================
-
-  ouvrirCarnet(parcelle: Parcelle): void {
-
-    this.parcelleSelectionnee = parcelle;
-
-    this.entreeEnEdition = null;
-
-    this.nouveauType = 'OBSERVATION';
-
-    this.nouvelleDescription = '';
-
-    /*
-     * Pour l'instant le carnet reste local.
-     *
-     * Plus tard :
-     * EntreeCarnetService
-     *       ↓
-     * GET /api/entrees-carnet/parcelle/{id}
-     */
-
-    this.entreesCarnet = [];
-
-    this.modalOuvert = true;
-  }
-
-  // ============================================================
-  // NOMBRE D'ENTREES DU CARNET
+  // UTILITAIRES
   // ============================================================
 
   nombreEntreesCarnet(parcelleId: number): number {
-
     return this.entreesCarnet.filter(
-      entree =>
-        entree.parcelleId === parcelleId
+      entree => entree.parcelleId === parcelleId
     ).length;
   }
 
-  // ============================================================
-  // CULTURE ACTUELLE
-  // ============================================================
-
   culturesActuelles(parcelleId: number): string {
+    // À connecter plus tard au service des plantations.
+    const parcelle = this.parcelles.find(
+      p => p.id === parcelleId
+    );
 
-    /*
-     * Pour le moment nous n'avons pas encore connecté
-     * Plantation au frontend.
-     *
-     * On pourra remplacer cette méthode par :
-     *
-     * plantationService
-     *   .getPlantationsParParcelle(parcelleId)
-     */
-
-    const plantation = this.parcelles
-      .find(p => p.id === parcelleId);
-
-    if (!plantation) {
-      return 'Aucune culture renseignée';
-    }
-
-    return 'Culture en cours';
-  }
-
-  // ============================================================
-  // AJOUTER / MODIFIER UNE ENTREE DU CARNET
-  // ============================================================
-
-  validerEntree(): void {
-
-    if (!this.nouvelleDescription.trim()) {
-      return;
-    }
-
-    if (!this.parcelleSelectionnee) {
-      return;
-    }
-
-    // ----------------------------------------------------------
-    // MODIFICATION
-    // ----------------------------------------------------------
-
-    if (this.entreeEnEdition) {
-
-      this.entreeEnEdition.type =
-        this.nouveauType;
-
-      this.entreeEnEdition.description =
-        this.nouvelleDescription.trim();
-
-      this.entreeEnEdition =
-        null;
-    }
-
-    // ----------------------------------------------------------
-    // AJOUT
-    // ----------------------------------------------------------
-
-    else {
-
-      const nouvelleEntree: EntreeCarnet = {
-
-        id: Date.now(),
-
-        date:
-          new Date()
-            .toISOString()
-            .split('T')[0],
-
-        type:
-          this.nouveauType,
-
-        description:
-          this.nouvelleDescription.trim(),
-
-        parcelleId:
-          this.parcelleSelectionnee.id
-      };
-
-      this.entreesCarnet.push(
-        nouvelleEntree
-      );
-    }
-
-    // Réinitialisation
-    this.nouveauType =
-      'OBSERVATION';
-
-    this.nouvelleDescription =
-      '';
-  }
-
-  // ============================================================
-  // MODIFIER UNE ENTREE
-  // ============================================================
-
-  modifierEntree(
-    entree: EntreeCarnet
-  ): void {
-
-    this.entreeEnEdition =
-      entree;
-
-    this.nouveauType =
-      entree.type;
-
-    this.nouvelleDescription =
-      entree.description;
-  }
-
-  // ============================================================
-  // ANNULER MODIFICATION
-  // ============================================================
-
-  annulerEdition(): void {
-
-    this.entreeEnEdition =
-      null;
-
-    this.nouveauType =
-      'OBSERVATION';
-
-    this.nouvelleDescription =
-      '';
-  }
-
-  // ============================================================
-  // SUPPRIMER UNE ENTREE
-  // ============================================================
-
-  supprimerEntree(
-    entree: EntreeCarnet
-  ): void {
-
-    const confirmation =
-      confirm(
-        'Voulez-vous supprimer cette entrée du carnet ?'
-      );
-
-    if (!confirmation) {
-      return;
-    }
-
-    this.entreesCarnet =
-      this.entreesCarnet.filter(
-        e => e.id !== entree.id
-      );
-
-    if (
-      this.entreeEnEdition?.id === entree.id
-    ) {
-      this.annulerEdition();
-    }
+    return parcelle?.culture || 'Aucune culture renseignée';
   }
 }

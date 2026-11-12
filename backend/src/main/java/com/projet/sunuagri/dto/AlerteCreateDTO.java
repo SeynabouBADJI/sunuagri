@@ -7,7 +7,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Data
 @NoArgsConstructor
@@ -19,7 +19,7 @@ public class AlerteCreateDTO {
 
     private String message;
 
-    private LocalDate dateCreation;
+    private LocalDateTime dateCreation;
 
     @NotNull(message = "Le type est obligatoire")
     private TypeAlerte type;

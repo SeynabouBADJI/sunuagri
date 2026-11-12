@@ -11,6 +11,69 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+// @RestController
+// @RequestMapping("/api/entrees-carnet")
+// @RequiredArgsConstructor
+// @CrossOrigin(origins = "*")
+// public class EntreeCarnetController {
+
+//     private final EntreeCarnetService entreeCarnetService;
+
+//     @PostMapping
+//     public ResponseEntity<EntreeCarnetDTO> creer(
+//             @Valid @RequestBody EntreeCarnetCreateDTO dto) {
+
+//         return ResponseEntity
+//                 .status(HttpStatus.CREATED)
+//                 .body(entreeCarnetService.creer(dto));
+//     }
+
+//     @GetMapping
+//     public ResponseEntity<List<EntreeCarnetDTO>> trouverToutes() {
+
+//         return ResponseEntity.ok(
+//                 entreeCarnetService.trouverToutes()
+//         );
+//     }
+
+//     @GetMapping("/{id}")
+//     public ResponseEntity<EntreeCarnetDTO> trouverParId(
+//             @PathVariable Long id) {
+
+//         return ResponseEntity.ok(
+//                 entreeCarnetService.trouverParId(id)
+//         );
+//     }
+
+//     @GetMapping("/parcelle/{parcelleId}")
+//     public ResponseEntity<List<EntreeCarnetDTO>> trouverParParcelle(
+//             @PathVariable Long parcelleId) {
+
+//         return ResponseEntity.ok(
+//                 entreeCarnetService.trouverParParcelle(parcelleId)
+//         );
+//     }
+
+//     @PutMapping("/{id}")
+//     public ResponseEntity<EntreeCarnetDTO> modifier(
+//             @PathVariable Long id,
+//             @Valid @RequestBody EntreeCarnetCreateDTO dto) {
+
+//         return ResponseEntity.ok(
+//                 entreeCarnetService.modifier(id, dto)
+//         );
+//     }
+
+//     @DeleteMapping("/{id}")
+//     public ResponseEntity<Void> supprimer(
+//             @PathVariable Long id) {
+
+//         entreeCarnetService.supprimer(id);
+
+//         return ResponseEntity.noContent().build();
+//     }
+// }
+
 @RestController
 @RequestMapping("/api/entrees-carnet")
 @RequiredArgsConstructor
@@ -19,57 +82,24 @@ public class EntreeCarnetController {
 
     private final EntreeCarnetService entreeCarnetService;
 
-    @PostMapping
-    public ResponseEntity<EntreeCarnetDTO> creer(
-            @Valid @RequestBody EntreeCarnetCreateDTO dto) {
-
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(entreeCarnetService.creer(dto));
-    }
-
-    @GetMapping
-    public ResponseEntity<List<EntreeCarnetDTO>> trouverToutes() {
-
-        return ResponseEntity.ok(
-                entreeCarnetService.trouverToutes()
-        );
-    }
-
-    @GetMapping("/{id}")
-    public ResponseEntity<EntreeCarnetDTO> trouverParId(
-            @PathVariable Long id) {
-
-        return ResponseEntity.ok(
-                entreeCarnetService.trouverParId(id)
-        );
-    }
-
     @GetMapping("/parcelle/{parcelleId}")
-    public ResponseEntity<List<EntreeCarnetDTO>> trouverParParcelle(
-            @PathVariable Long parcelleId) {
+    public ResponseEntity<List<EntreeCarnetDTO>> trouverParParcelle(@PathVariable Long parcelleId) {
+        return ResponseEntity.ok(entreeCarnetService.trouverParParcelle(parcelleId));
+    }
 
-        return ResponseEntity.ok(
-                entreeCarnetService.trouverParParcelle(parcelleId)
-        );
+    @PostMapping
+    public ResponseEntity<EntreeCarnetDTO> creer(@RequestBody EntreeCarnetCreateDTO dto) {
+        return ResponseEntity.ok(entreeCarnetService.creer(dto));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<EntreeCarnetDTO> modifier(
-            @PathVariable Long id,
-            @Valid @RequestBody EntreeCarnetCreateDTO dto) {
-
-        return ResponseEntity.ok(
-                entreeCarnetService.modifier(id, dto)
-        );
+    public ResponseEntity<EntreeCarnetDTO> modifier(@PathVariable Long id, @RequestBody EntreeCarnetCreateDTO dto) {
+        return ResponseEntity.ok(entreeCarnetService.modifier(id, dto));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> supprimer(
-            @PathVariable Long id) {
-
+    public ResponseEntity<Void> supprimer(@PathVariable Long id) {
         entreeCarnetService.supprimer(id);
-
         return ResponseEntity.noContent().build();
     }
 }

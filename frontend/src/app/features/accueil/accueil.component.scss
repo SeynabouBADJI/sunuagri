@@ -131,9 +131,35 @@
    ========================================================= */
 
 .user-header {
-  gap: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;                    /* ← AJOUTER pour permettre flex shrink */
+  max-width: 60%;                  /* ← AJOUTER pour limiter la largeur */
 }
 
+.user-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;                    /* ← AJOUTER */
+  overflow: hidden;                /* ← AJOUTER */
+}
+
+.user-label {
+  font-size: 9px;                  /* ← réduire un peu */
+  color: var(--sa-text-muted);
+  white-space: nowrap;             /* ← AJOUTER */
+}
+
+.user-name {
+  font-size: 12px;                 /* ← réduire un peu */
+  font-weight: 700;
+  color: var(--sa-green-dark);
+  white-space: nowrap;             /* ← AJOUTER : pas de retour à la ligne */
+  overflow: hidden;                /* ← AJOUTER */
+  text-overflow: ellipsis;         /* ← AJOUTER : affiche "..." si trop long */
+  max-width: 120px;                /* ← AJOUTER : limite la largeur */
+}
 
 /* Avatar */
 
@@ -162,26 +188,7 @@
 
 /* Informations utilisateur */
 
-.user-info {
-  display: flex;
-  flex-direction: column;
 
-  min-width: 0;
-}
-
-.user-label {
-  font-size: 10px;
-  color: var(--sa-text-muted);
-}
-
-.user-name {
-  font-size: 13px;
-  font-weight: 700;
-
-  color: var(--sa-green-dark);
-
-  white-space: nowrap;
-}
 
 
 /* =========================================================

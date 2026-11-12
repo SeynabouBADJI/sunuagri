@@ -9,4 +9,6 @@ public interface EntreeCarnetRepository
         extends JpaRepository<EntreeCarnet, Long> {
 
     List<EntreeCarnet> findByParcelleId(Long parcelleId);
+    List<EntreeCarnet> findByParcelleIdOrderByDateDesc(Long parcelleId);
+
 }

@@ -1,3 +1,4 @@
+
 package com.projet.sunuagri.dto;
 
 import com.projet.sunuagri.entity.Parcelle;
@@ -16,6 +17,8 @@ public class ParcelleDTO {
 
     private Double superficie;
 
+    private String culture;
+
     private String localisation;
 
     private String notes;
@@ -31,6 +34,7 @@ public class ParcelleDTO {
             p.getId(),
             p.getNom(),
             p.getSuperficie(),
+            p.getCulture(),
             p.getLocalisation(),
             p.getNotes(),
             p.getLatitude(),

@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
 import { adminGuard } from './core/guards/admin.guard';
+import { AdminLayoutComponent } from './features/admin/layout/admin-layout.component';
+
 
 export const routes: Routes = [
 
@@ -82,23 +84,51 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/alertes/alertes.component')
             .then(m => m.AlertesComponent)
+      },
+      {
+        path: 'calculateur',
+        loadComponent: () =>
+          import('./features/calculateur/calculateur.component')
+            .then(m => m.CalculateurComponent)
       }
     ]
+    
   },
-  {
+  
+
+{
   path: 'admin',
   canActivate: [adminGuard],
-  loadComponent: () =>
-    import('./features/admin/dashboard/admin-dashboard.component')
-      .then(m => m.AdminDashboardComponent)
-  },
-  {
-  path: 'admin/agriculteurs',
-  canActivate: [adminGuard],
-  loadComponent: () =>
-    import('./features/admin/agriculteurs/agriculteurs.component')
-      .then(m => m.AgriculteursComponent)
-  },
+  component: AdminLayoutComponent,
+  children: [
+    {
+      path: '',
+      loadComponent: () =>
+        import('./features/admin/dashboard/admin-dashboard.component')
+          .then(m => m.AdminDashboardComponent)
+    },
+    {
+      path: 'agriculteurs',
+      loadComponent: () =>
+        import('./features/admin/agriculteurs/agriculteurs.component')
+          .then(m => m.AgriculteursComponent)
+    },
+    {
+      path: 'calendriers',
+      loadComponent: () =>
+        import('./features/admin/calendriers/calendriers.component')
+          .then(m => m.CalendriersComponent)
+    },
+    {
+      path: 'plantes',
+      loadComponent: () =>
+        import('./features/admin/plantes/plantes.component')
+          .then(m => m.PlantesComponent)
+    }
+  ]
+},
+
+
 
   {
     path: '**',

@@ -6,6 +6,8 @@ export interface Parcelle {
 
   superficie: number; // en hectares
 
+  culture?: string
+
   localisation: string;
 
   notes?: string;

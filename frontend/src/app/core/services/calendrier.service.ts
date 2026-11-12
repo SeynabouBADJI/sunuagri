@@ -3,44 +3,37 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 import { CalendrierCultural } from '../models/calendrier-cultural.model';
+import { environment } from '../../../environments/environment'; // ⚠️ AJOUTER CECI
 
 @Injectable({
   providedIn: 'root'
 })
 export class CalendrierService {
 
-  private readonly API_URL =
-    'http://localhost:8080/api/calendrier-cultural';
+  // ⚠️ Utiliser apiUrl (minuscule) partout
+  private apiUrl = `${environment.apiUrl}/calendrier-cultural`;
 
   constructor(private http: HttpClient) {}
 
-  // Récupérer tous les calendriers
   getCalendriers(): Observable<CalendrierCultural[]> {
-    return this.http.get<CalendrierCultural[]>(this.API_URL);
+    return this.http.get<CalendrierCultural[]>(this.apiUrl);
   }
 
-  // Récupérer un calendrier par son ID
   getCalendrierById(id: number): Observable<CalendrierCultural> {
     return this.http.get<CalendrierCultural>(
-      `${this.API_URL}/${id}`
+      `${this.apiUrl}/${id}`
     );
   }
 
-  // Récupérer les calendriers d'une plante
-  getCalendriersByPlante(
-    planteId: number
-  ): Observable<CalendrierCultural[]> {
+  getCalendriersByPlante(planteId: number): Observable<CalendrierCultural[]> {
     return this.http.get<CalendrierCultural[]>(
-      `${this.API_URL}/plante/${planteId}`
+      `${this.apiUrl}/plante/${planteId}`
     );
   }
 
-  // Récupérer les calendriers d'une zone
-  getCalendriersByZone(
-    zoneAgricole: string
-  ): Observable<CalendrierCultural[]> {
+  getCalendriersByZone(zoneAgricole: string): Observable<CalendrierCultural[]> {
     return this.http.get<CalendrierCultural[]>(
-      `${this.API_URL}/zone/${encodeURIComponent(zoneAgricole)}`
+      `${this.apiUrl}/zone/${encodeURIComponent(zoneAgricole)}`
     );
   }
 }
