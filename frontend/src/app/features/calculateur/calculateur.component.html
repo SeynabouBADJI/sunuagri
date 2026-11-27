@@ -38,12 +38,16 @@
       <div class="form-group">
         <label>Culture</label>
         <div class="input-with-icon">
-          <ion-icon name="leaf-outline"></ion-icon>
-          <select [(ngModel)]="cultureSelectionnee" (change)="changerCulture()">
-            <option *ngFor="let culture of cultures" [value]="culture.nom">
-              {{ culture.nom }}
-            </option>
-          </select>
+          <ion-select
+  [(ngModel)]="cultureSelectionnee"
+  (ionChange)="changerCulture()"
+  interface="popover">
+  <ion-select-option
+    *ngFor="let culture of cultures"
+    [value]="culture.nom">
+    {{ culture.nom }}
+  </ion-select-option>
+</ion-select>
         </div>
       </div>
 

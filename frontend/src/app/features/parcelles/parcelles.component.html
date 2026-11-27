@@ -321,223 +321,139 @@
 
           <!-- NOM -->
           <div class="form-group">
-
             <label for="nom">
               Nom de la parcelle <span>*</span>
             </label>
-
             <div class="input-container">
-
               <ion-icon name="pricetag-outline"></ion-icon>
-
               <input
                 id="nom"
                 type="text"
                 name="nom"
-                [(ngModel)]="nom"
+                [(ngModel)]="nouvelleParcelle.nom"
                 placeholder="Ex : Parcelle Nord"
                 required />
-
             </div>
-
           </div>
-
 
           <!-- SUPERFICIE -->
           <div class="form-group">
-
             <label for="superficie">
               Superficie <span>*</span>
             </label>
-
             <div class="input-container">
-
               <ion-icon name="resize-outline"></ion-icon>
-
               <input
                 id="superficie"
                 type="number"
                 name="superficie"
-                [(ngModel)]="superficie"
+                [(ngModel)]="nouvelleParcelle.superficie"
                 placeholder="Ex : 2.5"
                 min="0.01"
                 step="0.01"
                 required />
-
               <span class="input-unit">ha</span>
-
             </div>
-
           </div>
 
-          
           <!-- CULTURE PRINCIPALE -->
           <div class="form-group">
-
-            <label for="culture">
-              Culture principale <span>*</span>
-            </label>
-
+            <label for="culture">Culture principale <span>*</span></label>
             <div class="input-container">
-
               <ion-icon name="leaf-outline"></ion-icon>
-
-              <select
-                id="culture"
+              <select 
+                id="culture" 
                 name="culture"
-                [(ngModel)]="culture"
+                [(ngModel)]="nouvelleParcelle.culture"
                 required>
-
-                <option value="" disabled>
-                  Sélectionner une culture
+                <option value="" disabled>Sélectionnez une culture</option>
+                <option *ngFor="let plante of plantesDisponibles" [value]="$any(plante).nomCommun">
+                  {{ $any(plante).nomCommun }}
                 </option>
-                <option
-                  *ngFor="let nomCulture of culturesDisponibles"
-                  [value]="nomCulture"
-                >
-                {{ nomCulture }}
-                </option>
-
-                <option value="Tomate">Tomate</option>
-                <option value="Pomme de terre">Pomme de terre</option>
-                <option value="Oignon">Oignon</option>
-                <option value="Maïs">Maïs</option>
-                <option value="Arachide">Arachide</option>
-                <option value="Riz">Riz</option>
-                <option value="Mil">Mil</option>
-                <option value="Sorgho">Sorgho</option>
-                <option value="Sésame">Sésame</option>
-                <option value="Poivron">Poivron</option>
-                <option value="Autre">Autre</option>
-
               </select>
-
             </div>
-
           </div>
-
-
-
           <!-- LOCALISATION -->
           <div class="form-group">
-
             <label for="localisation">
               Localisation <span>*</span>
             </label>
-
             <div class="input-container">
-
               <ion-icon name="location-outline"></ion-icon>
-
               <input
                 id="localisation"
                 type="text"
                 name="localisation"
-                [(ngModel)]="localisation"
+                [(ngModel)]="nouvelleParcelle.localisation"
                 placeholder="Ex : Bambey, Diourbel"
                 required />
-
             </div>
-
           </div>
-
 
           <!-- GPS -->
           <div class="form-group">
-
             <label>Position de la parcelle</label>
-
             <button
               type="button"
               class="gps-button"
               (click)="obtenirPosition()">
-
               <ion-icon name="navigate-outline"></ion-icon>
               <span>Utiliser ma position actuelle</span>
-
             </button>
-
-            <div
-              class="gps-status"
-              *ngIf="latitude !== null && longitude !== null">
-
+            
+            <div class="gps-status" *ngIf="latitude !== null && longitude !== null">
               <ion-icon name="checkmark-circle-outline"></ion-icon>
-
               <span>
-                Position GPS enregistrée :
-                {{ latitude }}, {{ longitude }}
+                Position GPS enregistrée : {{ latitude }}, {{ longitude }}
               </span>
-
             </div>
-
           </div>
-
 
           <!-- NOTES -->
           <div class="form-group">
-
             <label for="notes">Notes</label>
-
             <div class="textarea-container">
-
               <ion-icon name="document-text-outline"></ion-icon>
-
               <textarea
                 id="notes"
                 name="notes"
-                [(ngModel)]="notes"
+                [(ngModel)]="nouvelleParcelle.notes"
                 rows="4"
                 placeholder="Informations supplémentaires sur cette parcelle...">
               </textarea>
-
             </div>
-
           </div>
-
 
           <!-- INFORMATION -->
           <div class="form-info">
-
             <ion-icon name="information-circle-outline"></ion-icon>
-
             <p>
               Les champs marqués d'un <strong>*</strong> sont obligatoires.
             </p>
-
           </div>
-
 
           <!-- ACTIONS DU FORMULAIRE -->
           <div class="form-actions">
-
             <button
               type="button"
               class="cancel-button"
               (click)="fermerModal()">
-
               Annuler
-
             </button>
-
             <button
               type="submit"
               class="save-button"
               [disabled]="chargement">
-
               <ion-icon
                 [name]="modeEdition ? 'checkmark-circle-outline' : 'add-circle-outline'">
               </ion-icon>
-
               <span>
                 {{ modeEdition ? 'Enregistrer' : 'Ajouter la parcelle' }}
               </span>
-
             </button>
-
           </div>
 
         </form>
-
       </ion-content>
 
     </ng-template>
