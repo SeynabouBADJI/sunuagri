@@ -1,7 +1,7 @@
-
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { IonicSharedModule } from '../../../shared/ionic-shared.module'; 
 
 interface CalendrierCultural {
   id: number;
@@ -15,13 +15,16 @@ interface CalendrierCultural {
 @Component({
   selector: 'app-calendriers',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, IonicSharedModule],
   templateUrl: './calendriers.component.html',
   styleUrls: ['./calendriers.component.scss']
 })
 export class CalendriersComponent {
   recherche = '';
   afficherFormulaire = false;
+
+  // ⚠️ NOUVELLE VARIABLE POUR SAVOIR SI ON EST EN MODE ÉDITION
+  idEnCours: number | null = null;
 
   calendriers: CalendrierCultural[] = [
     {
@@ -84,15 +87,26 @@ export class CalendriersComponent {
     );
   }
 
-  ouvrirFormulaire(): void {
-    this.nouveauCalendrier = this.formulaireVide();
+  // ⚠️ MÉTHODE ADAPTÉE POUR ACCEPTER UN CALENDRIER (MODE ÉDITION)
+  ouvrirFormulaire(calendrier?: CalendrierCultural): void {
+    if (calendrier) {
+      // Si on passe un calendrier, c'est une modification
+      this.idEnCours = calendrier.id;
+      this.nouveauCalendrier = { ...calendrier }; // Copie les données
+    } else {
+      // Sinon, c'est un ajout
+      this.idEnCours = null;
+      this.nouveauCalendrier = this.formulaireVide();
+    }
     this.afficherFormulaire = true;
   }
 
   fermerFormulaire(): void {
     this.afficherFormulaire = false;
+    this.idEnCours = null; // On réinitialise
   }
 
+  // ⚠️ MÉTHODE ADAPTÉE POUR SAUVEGARDER (AJOUT OU MODIF)
   enregistrer(): void {
     if (
       !this.nouveauCalendrier.plante.trim() ||
@@ -103,15 +117,24 @@ export class CalendriersComponent {
       return;
     }
 
-    this.calendriers = [
-      ...this.calendriers,
-      {
-        ...this.nouveauCalendrier,
-        id: Date.now()
-      }
-    ];
+    if (this.idEnCours) {
+      // --- MODIFICATION ---
+      this.calendriers = this.calendriers.map(c =>
+        c.id === this.idEnCours ? { ...this.nouveauCalendrier, id: this.idEnCours! } : c
+      );
+    } else {
+      // --- AJOUT ---
+      this.calendriers = [
+        ...this.calendriers,
+        {
+          ...this.nouveauCalendrier,
+          id: Date.now() // Génère un ID unique basé sur le temps
+        }
+      ];
+    }
 
     this.afficherFormulaire = false;
+    this.idEnCours = null;
   }
 
   supprimer(id: number): void {
@@ -121,8 +144,8 @@ export class CalendriersComponent {
   }
 
   get nombreHivernage(): number {
-  return this.calendriers.filter(
-    c => c.saison === 'Hivernage'
-  ).length;
-}
+    return this.calendriers.filter(
+      c => c.saison === 'Hivernage'
+    ).length;
+  }
 }

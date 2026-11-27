@@ -10,4 +10,5 @@ public interface ParcelleService {
     ParcelleDTO creerParcelle(ParcelleCreateDTO dto);
     ParcelleDTO modifierParcelle(Long id, ParcelleCreateDTO dto);
     void supprimerParcelle(Long id);
+    List<ParcelleDTO> trouverToutes();
 }

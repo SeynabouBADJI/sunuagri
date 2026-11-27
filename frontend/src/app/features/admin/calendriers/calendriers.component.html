@@ -1,4 +1,6 @@
 
+<ion-content class="calendriers-content">
+
 <div class="calendriers-page">
 
   <!-- EN-TÊTE -->
@@ -98,17 +100,27 @@
               </span>
             </td>
 
-            <td>
-              <button
-                type="button"
-                class="btn-delete"
-                (click)="supprimer(calendrier.id)"
-                [attr.aria-label]="'Supprimer le calendrier de ' + calendrier.plante"
-                title="Supprimer"
-              >
-                🗑️
-              </button>
-            </td>
+           <td class="actions">
+            <!-- Bouton Modifier -->
+            <button
+              type="button"
+              class="btn-edit"
+              (click)="ouvrirFormulaire(calendrier)"
+              title="Modifier"
+            >
+              ✏️
+            </button>
+
+            <!-- Bouton Supprimer -->
+            <button
+              type="button"
+              class="btn-delete"
+              (click)="supprimer(calendrier.id)"
+              title="Supprimer"
+            >
+              🗑️
+            </button>
+          </td>
           </tr>
 
           <tr *ngIf="calendriersFiltres.length === 0">
@@ -136,8 +148,12 @@
     >
       <div class="modal-header">
         <div>
-          <h3 id="form-title">Nouveau calendrier</h3>
-          <p>Renseignez les informations de la culture.</p>
+          <h3 id="form-title">
+            {{ idEnCours ? 'Modifier le calendrier' : 'Nouveau calendrier' }}
+          </h3>
+          <p>
+            {{ idEnCours ? 'Mettez à jour les informations de la culture.' : 'Renseignez les informations de la culture.' }}
+          </p>
         </div>
 
         <button
@@ -228,12 +244,8 @@
             Annuler
           </button>
 
-          <button
-            type="submit"
-            class="btn-primary"
-            [disabled]="formulaire.invalid"
-          >
-            Enregistrer
+          <button type="submit" class="btn-primary" [disabled]="formulaire.invalid">
+            {{ idEnCours ? 'Mettre à jour' : 'Enregistrer' }}
           </button>
         </div>
 
@@ -242,3 +254,4 @@
   </div>
 
 </div>
+</ion-content>

@@ -144,8 +144,11 @@
 
         <div class="parcelle-titre">
 
-          <h3>{{ parcelle.nom }}</h3>
-
+          <h3>
+            {{ parcelle.nom }}
+            <!-- Si l'ID est supérieur à 999999999, c'est qu'il a été créé hors-ligne -->
+            <ion-icon *ngIf="parcelle.id > 999999999" name="sync-outline" title="En attente de synchronisation" color="warning"></ion-icon>
+          </h3>
           <p>
             <ion-icon name="location-outline"></ion-icon>
             {{ parcelle.localisation }}

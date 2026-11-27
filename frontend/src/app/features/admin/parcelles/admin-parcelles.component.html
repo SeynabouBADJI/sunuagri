@@ -1,0 +1,88 @@
+<ion-content class="parcelles-content">
+  <div class="page-container">
+
+    <!-- EN-TÊTE -->
+    <div class="page-header">
+      <div>
+        <h1>Gestion des parcelles</h1>
+        <p>Consultez les terres agricoles enregistrées sur la plateforme.</p>
+      </div>
+    </div>
+
+    <!-- STATISTIQUES -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon bg-green">📍</div>
+        <div>
+          <span class="stat-label">Total Parcelles</span>
+          <strong>{{ parcelles.length }}</strong>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon bg-blue">📐</div>
+        <div>
+          <span class="stat-label">Superficie totale</span>
+          <strong>{{ totalSuperficie }} ha</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLEAU -->
+    <div class="content-panel">
+      <div class="panel-heading">
+        <div>
+          <h3>Liste des parcelles</h3>
+        </div>
+        <div class="search-box">
+          <span>🔎</span>
+          <input type="search" [(ngModel)]="recherche" placeholder="Rechercher un agriculteur, une zone...">
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Parcelle</th>
+              <th>Agriculteur</th>
+              <th>Superficie</th>
+              <th>Localisation</th>
+              <th>Culture en cours</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let parcelle of parcellesFiltrees">
+              <td>
+                <div class="culture-cell">
+                  <div class="culture-icon">🌱</div>
+                  <strong>{{ parcelle.nom }}</strong>
+                </div>
+              </td>
+              <td>{{ parcelle.agriculteur }}</td>
+              <td><strong>{{ parcelle.superficie }} ha</strong></td>
+              <td>{{ parcelle.localisation }}</td>
+              <td>
+                <span class="season-badge hivernage" *ngIf="parcelle.cultureActuelle; else aucuneCulture">
+                  {{ parcelle.cultureActuelle }}
+                </span>
+                <ng-template #aucuneCulture>
+                  <span class="season-badge" style="background:#eee; color:#888;">Aucune</span>
+                </ng-template>
+              </td>
+              <td>
+                <button type="button" class="btn-delete" (click)="supprimer(parcelle.id)" title="Supprimer">
+                  🗑️
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="parcellesFiltrees.length === 0">
+              <td colspan="6" class="empty-state">Aucune parcelle trouvée.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

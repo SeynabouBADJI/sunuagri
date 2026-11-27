@@ -1,11 +1,52 @@
 
 :host {
-  display: block;
-  width: 100%;
-  min-height: 100%;
-  height: auto;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  min-height: 0;
 }
 
+.calendriers-content {
+  flex: 1;
+  --background: #f5f7f4; /* Le fond gris clair de ton admin */
+}
+
+/* Optionnel : pour que le contenu interne respire */
+.calendriers-page {
+  padding: 24px 32px;
+}
+
+
+.btn-edit {
+  background: #f3f7f3;
+  border: 1px solid #e0e8e0;
+  color: #28613b;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-right: 8px; /* Espace avec le bouton supprimer */
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #e6f0dc;
+    border-color: #8fbc55;
+  }
+}
+
+.btn-delete {
+  background: #fff0ef;
+  border: 1px solid #f0caca;
+  color: #c34f46;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #ffdcdb;
+  }
+}
 * {
   box-sizing: border-box;
 }

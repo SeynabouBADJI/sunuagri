@@ -31,6 +31,11 @@ public class ParcelleController {
         return ResponseEntity.ok(parcelleService.getParcelleParId(id));
     }
 
+    @GetMapping
+    public ResponseEntity<List<ParcelleDTO>> trouverToutes() {
+        return ResponseEntity.ok(parcelleService.trouverToutes());
+    }
+
     @PostMapping
     public ResponseEntity<ParcelleDTO> creer(@Valid @RequestBody ParcelleCreateDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(parcelleService.creerParcelle(dto));

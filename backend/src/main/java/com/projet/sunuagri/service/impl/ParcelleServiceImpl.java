@@ -1,4 +1,3 @@
-
 package com.projet.sunuagri.service.impl;
 
 import com.projet.sunuagri.dto.ParcelleCreateDTO;
@@ -85,5 +84,13 @@ public class ParcelleServiceImpl implements ParcelleService {
         }
 
         parcelleRepository.deleteById(id);
+    }
+
+    @Override
+    public List<ParcelleDTO> trouverToutes() {
+        return parcelleRepository.findAll()
+                .stream()
+                .map(ParcelleDTO::fromEntity) // ⚠️ CORRIGÉ ICI
+                .toList();
     }
 }

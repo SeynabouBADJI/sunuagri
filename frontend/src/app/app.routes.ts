@@ -124,7 +124,13 @@ export const routes: Routes = [
       loadComponent: () =>
         import('./features/admin/plantes/plantes.component')
           .then(m => m.PlantesComponent)
-    }
+    },
+    {
+    path: 'parcelles',
+    loadComponent: () =>
+      import('./features/admin/parcelles/admin-parcelles.component')
+        .then(m => m.AdminParcellesComponent)
+  },
   ]
 },
 
