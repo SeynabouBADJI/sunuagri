@@ -1,4 +1,3 @@
-
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
@@ -7,13 +6,13 @@ const config: CapacitorConfig = {
   webDir: 'dist/frontend/browser',
 
   server: {
-    androidScheme: 'https',   // autorise HTTPS
-    cleartext: true,   
-    allowNavigation: ['172.20.10.2'],  }    
+    androidScheme: 'http',
+    cleartext: true
+  },
 
   android: {
-    allowMixedContent: true,  // autorise le mélange HTTP/HTTPS
-  },
+    allowMixedContent: true
+  }
 };
 
 export default config;

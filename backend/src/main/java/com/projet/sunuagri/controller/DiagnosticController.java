@@ -18,7 +18,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/diagnostics")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "*")
+//@CrossOrigin(origins = "*")
 public class DiagnosticController {
 
     private final DiagnosticService diagnosticService;

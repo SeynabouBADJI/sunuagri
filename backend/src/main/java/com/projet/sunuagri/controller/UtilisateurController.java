@@ -12,7 +12,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/utilisateurs")
-@CrossOrigin(origins = "*")
+//@CrossOrigin(origins = "*")
 public class UtilisateurController {
 
     private final UtilisateurService utilisateurService;

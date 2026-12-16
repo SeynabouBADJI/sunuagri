@@ -13,6 +13,7 @@ export interface ParcelleAdmin {
   agriculteur: string; 
   superficie: number;
   localisation: string;
+  culture?: string;       
   cultureActuelle?: string;
   dateCreation: string;
 }

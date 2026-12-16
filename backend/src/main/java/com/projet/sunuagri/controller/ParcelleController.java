@@ -12,7 +12,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/parcelles")
-@CrossOrigin(origins = "*")
+//@CrossOrigin(origins = "*")
 public class ParcelleController {
 
     private final ParcelleService parcelleService;

@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/assistant")
-@CrossOrigin(origins = "*")
+//@CrossOrigin(origins = "*")
 public class AssistantController {
 
     private final AssistantService assistantService;

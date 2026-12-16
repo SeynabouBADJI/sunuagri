@@ -1,6 +1,13 @@
 export interface DiagnosticAnalyseResponse {
   diagnosticId: number;
   dateDiagnostic: string;
+   maladie?: {
+    code: string;
+    nom_fr: string;
+    culture: string;
+    saine: boolean;
+  };
+
 
   // Résultat IA
   maladieCode: string;      // "Tomato___Late_blight"

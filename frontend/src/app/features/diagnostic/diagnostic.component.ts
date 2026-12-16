@@ -7,6 +7,7 @@ import { RouterLink } from '@angular/router';
 import { DiagnosticService } from '../../core/services/diagnostic.service';
 import { AuthService } from '../../core/services/auth.service';
 import { DiagnosticAnalyseResponse } from '../../core/models/diagnostic-analyse.model';
+import { OfflineDiagnosticService } from '../../core/services/offline-diagnostic.service';
 
 @Component({
   selector: 'app-diagnostic',
@@ -26,11 +27,12 @@ export class DiagnosticComponent implements OnInit {
 
   constructor(
     private diagnosticService: DiagnosticService,
-    private auth: AuthService
+    private auth: AuthService,
+    private offlineAi: OfflineDiagnosticService
   ) {}
 
   ngOnInit() {
-    // TODO : charger l'historique depuis le backend
+    this.offlineAi.chargerModele();
     this.recentDiagnostics = [];
   }
 
@@ -72,29 +74,72 @@ export class DiagnosticComponent implements OnInit {
 
   // ==================== ANALYSE ====================
 
-  analyzeImage() {
+  async analyzeImage() {
     if (!this.selectedImage) return;
-
-    const utilisateur = this.auth.utilisateurCourant();
-    const utilisateurId = utilisateur?.id ?? 1;
 
     this.isAnalyzing = true;
     this.erreur = '';
     this.diagnosticResult = null;
 
-    this.diagnosticService.analyserImage(this.selectedImage, utilisateurId).subscribe({
-      next: (res) => {
-        this.diagnosticResult = res;
-        this.isAnalyzing = false;
-        this.recentDiagnostics = [res, ...this.recentDiagnostics].slice(0, 3);
-      },
-      error: (err) => {
-        console.error('Erreur analyse IA', err);
-        this.isAnalyzing = false;
-        this.erreur = 'Impossible d\'analyser l\'image. Vérifiez votre connexion au serveur.';
-      }
-    });
+    const utilisateur = this.auth.utilisateurCourant();
+    const utilisateurId = utilisateur?.id ?? 1;
+
+    // 📴 CAS 1 : HORS-LIGNE
+    if (!navigator.onLine) {
+      console.log('📴 Mode hors-ligne : utilisation de l\'IA locale');
+      
+      const img = new Image();
+      img.src = this.selectedImage;
+      
+      img.onload = async () => {
+        try {
+          const resultat = await this.offlineAi.predireImage(img);
+          
+          this.diagnosticResult = {
+            success: true,
+            maladie: {
+              code: resultat.code,
+              nom_fr: resultat.nom,
+              culture: resultat.culture,
+              saine: resultat.saine
+            },
+             maladieNom: resultat.nom,         // ⚠️ Ajouté pour que le HTML le trouve
+            culture: resultat.culture,  
+            confiance: resultat.confiance,
+            top3: [],
+            symptomes: resultat.symptomes,
+            traitement: resultat.traitement,
+            message: `Diagnostic local : ${resultat.nom}`
+          } as any;
+          
+        } catch (error) {
+          console.error('Erreur IA locale', error);
+          this.erreur = 'Impossible d\'analyser l\'image en local.';
+        } finally {
+          this.isAnalyzing = false;
+        }
+      };
+    } 
+    // 🌐 CAS 2 : EN LIGNE
+    else {
+      console.log('🌐 Mode en ligne : appel à l\'API Spring Boot');
+      
+      this.diagnosticService.analyserImage(this.selectedImage, utilisateurId).subscribe({
+        next: (res) => {
+          this.diagnosticResult = res;
+          this.isAnalyzing = false;
+          this.recentDiagnostics = [res, ...this.recentDiagnostics].slice(0, 3);
+        },
+        error: (err) => {
+          console.error('Erreur API', err);
+          this.isAnalyzing = false;
+          this.erreur = 'Impossible d\'analyser l\'image. Vérifiez votre connexion.';
+        }
+      });
+    }
   }
+
+  // ==================== NOUVEAU DIAGNOSTIC ====================
 
   newDiagnostic() {
     this.selectedImage = null;

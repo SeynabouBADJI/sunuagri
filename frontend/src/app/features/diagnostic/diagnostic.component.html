@@ -210,10 +210,8 @@
           {{ diagnosticResult.saine ? 'PLANTE SAINE' : 'MALADIE DÉTECTÉE' }}
         </span>
 
-        <h3>{{ diagnosticResult.maladieNom }}</h3>
-
-        <p>Culture : {{ diagnosticResult.culture }}</p>
-
+        <h3>{{ diagnosticResult.maladie?.nom_fr || diagnosticResult.maladieNom }}</h3>
+<p>Culture : {{ diagnosticResult.maladie?.culture || diagnosticResult.culture }}</p>
       </div>
 
     </div>

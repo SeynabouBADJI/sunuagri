@@ -63,8 +63,8 @@
               <td><strong>{{ parcelle.superficie }} ha</strong></td>
               <td>{{ parcelle.localisation }}</td>
               <td>
-                <span class="season-badge hivernage" *ngIf="parcelle.cultureActuelle; else aucuneCulture">
-                  {{ parcelle.cultureActuelle }}
+                <span class="season-badge hivernage" *ngIf="parcelle.culture; else aucuneCulture">
+                  {{ parcelle.culture }}
                 </span>
                 <ng-template #aucuneCulture>
                   <span class="season-badge" style="background:#eee; color:#888;">Aucune</span>

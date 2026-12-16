@@ -25,12 +25,24 @@
           "/**/*.(svg|cur|jpg|jpeg|png|apng|webp|avif|gif|otf|ttf|woff|woff2)"
         ]
       }
+    },
+    {
+      "name": "ia-local",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": [
+          "/assets/tfjs_model/**",
+          "/assets/classes.txt",
+          "/assets/maladies-data.json"
+        ]
+      }
     }
   ],
   "dataGroups": [
     {
       "name": "api-calendrier",
-      "urls": ["/api/calendrier-cultural", "/api/calendrier-cultural/**"],
+      "urls": ["**/api/calendrier-cultural", "**/api/calendrier-cultural/**"],
       "cacheConfig": {
         "strategy": "freshness",
         "maxSize": 100,
@@ -40,7 +52,7 @@
     },
     {
       "name": "api-parcelles",
-      "urls": ["/api/parcelles", "/api/parcelles/**"],
+      "urls": ["**/api/parcelles", "**/api/parcelles/**"],
       "cacheConfig": {
         "strategy": "freshness",
         "maxSize": 100,

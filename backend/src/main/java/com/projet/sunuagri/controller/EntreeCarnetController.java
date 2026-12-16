@@ -77,7 +77,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/entrees-carnet")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "*")
+//@CrossOrigin(origins = "*")
 public class EntreeCarnetController {
 
     private final EntreeCarnetService entreeCarnetService;

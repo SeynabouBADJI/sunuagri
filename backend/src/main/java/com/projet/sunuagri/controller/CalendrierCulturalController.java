@@ -17,7 +17,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/calendrier-cultural")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "*")
+//@CrossOrigin(origins = "*")
 @SecurityRequirement(name = "bearerAuth")
 public class CalendrierCulturalController {
 

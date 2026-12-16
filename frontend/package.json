@@ -26,6 +26,7 @@
     "@capacitor/preferences": "^6.0.4",
     "@ionic/angular": "^8.8.17",
     "@ionic/storage-angular": "^4.0.0",
+    "@tensorflow/tfjs": "^4.22.0",
     "ionicons": "^8.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",

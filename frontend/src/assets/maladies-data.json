@@ -1,0 +1,98 @@
+[
+  {
+    "code": "Potato___Early_blight",
+    "nom": "Alternariose (pomme de terre)",
+    "culture": "Pomme de terre",
+    "saine": false,
+    "symptomes": "Taches brunes circulaires avec des anneaux concentriques sur les feuilles âgées. Les feuilles jaunissent puis se dessèchent.",
+    "traitement": "Appliquer un fongicide à base de mancozèbe ou chlorothalonil. Éliminer les feuilles atteintes. Rotation des cultures."
+  },
+  {
+    "code": "Potato___Late_blight",
+    "nom": "Mildiou (pomme de terre)",
+    "culture": "Pomme de terre",
+    "saine": false,
+    "symptomes": "Taches vert-grisâtres à brunes sur les feuilles, avec un halo jaune. Un duvet blanc apparaît sur la face inférieure par temps humide. Progression très rapide.",
+    "traitement": "Traitement préventif avec fongicides à base de cuivre ou mancozèbe. Éliminer les plants atteints. Éviter l'excès d'humidité."
+  },
+  {
+    "code": "Potato___healthy",
+    "nom": "Pomme de terre saine",
+    "culture": "Pomme de terre",
+    "saine": true,
+    "symptomes": "Aucun symptôme détecté. La plante est en bonne santé.",
+    "traitement": "Aucun traitement nécessaire. Continuer l'entretien normal."
+  },
+  {
+    "code": "Tomato___Bacterial_spot",
+    "nom": "Tache bactérienne (tomate)",
+    "culture": "Tomate",
+    "saine": false,
+    "symptomes": "Petites taches noires huileuses sur les feuilles, tiges et fruits. Les taches ont un halo jaune.",
+    "traitement": "Utiliser des semences certifiées. Éviter l'arrosage par aspersion. Appliquer du cuivre. Rotation des cultures."
+  },
+  {
+    "code": "Tomato___Early_blight",
+    "nom": "Alternariose (tomate)",
+    "culture": "Tomate",
+    "saine": false,
+    "symptomes": "Taches brunes à noires avec des anneaux concentriques sur les feuilles basses. Peut aussi toucher les tiges et les fruits.",
+    "traitement": "Fongicide à base de chlorothalonil ou mancozèbe. Éliminer les feuilles atteintes. Paillage pour limiter les éclaboussures."
+  },
+  {
+    "code": "Tomato___Late_blight",
+    "nom": "Mildiou (tomate)",
+    "culture": "Tomate",
+    "saine": false,
+    "symptomes": "Taches jaunes sur la face supérieure, puis duvet vert olive à brun sur la face inférieure. Les feuilles se dessèchent et tombent.",
+    "traitement": "Réduire l'humidité. Fongicide à base de cuivre ou chlorothalonil. Ventiler les serres. Éliminer les débris végétaux."
+  },
+  {
+    "code": "Tomato___Leaf_Mold",
+    "nom": "Cladosporiose (tomate)",
+    "culture": "Tomate",
+    "saine": false,
+    "symptomes": "Taches jaunes sur la face supérieure, puis duvet vert olive à brun sur la face inférieure. Les feuilles se dessèchent et tombent.",
+    "traitement": "Réduire l'humidité. Fongicide à base de cuivre ou chlorothalonil. Ventiler les serres. Éliminer les débris végétaux."
+  },
+  {
+    "code": "Tomato___Septoria_leaf_spot",
+    "nom": "Septoriose (tomate)",
+    "culture": "Tomate",
+    "saine": false,
+    "symptomes": "Petites taches circulaires avec un centre gris et un bord foncé. Les feuilles inférieures sont touchées en premier.",
+    "traitement": "Fongicide préventif (chlorothalonil, mancozèbe). Retirer les feuilles atteintes. Paillage."
+  },
+  {
+    "code": "Tomato___Target_Spot",
+    "nom": "Tache ciblée (tomate)",
+    "culture": "Tomate",
+    "saine": false,
+    "symptomes": "Taches brunes avec des anneaux concentriques bien marqués, souvent sur les feuilles âgées. Les fruits peuvent aussi être atteints.",
+    "traitement": "Rotation des cultures. Fongicide à base de chlorothalonil. Éviter les excès d'azote."
+  },
+  {
+    "code": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "nom": "Virus YLCV (tomate)",
+    "culture": "Tomate",
+    "saine": false,
+    "symptomes": "Feuilles recroquevillées vers le haut, jaunissement des nervures, plants rabougris. Transmis par les aleurodes (mouches blanches).",
+    "traitement": "Aucun traitement curatif. Lutte contre les aleurodes (insecticides). Arracher les plants infectés. Utiliser des variétés résistantes."
+  },
+  {
+    "code": "Tomato___Tomato_mosaic_virus",
+    "nom": "Virus mosaïque (tomate)",
+    "culture": "Tomate",
+    "saine": false,
+    "symptomes": "Mosaïque vert clair/vert foncé sur les feuilles, déformation, réduction de la croissance. Transmis par contact et par pucerons.",
+    "traitement": "Aucun traitement curatif. Éliminer les plants atteints. Désinfecter les outils. Lutter contre les pucerons."
+  },
+  {
+    "code": "Tomato___healthy",
+    "nom": "Tomate saine",
+    "culture": "Tomate",
+    "saine": true,
+    "symptomes": "Aucun symptôme détecté. La plante est en bonne santé.",
+    "traitement": "Aucun traitement nécessaire. Continuer l'entretien normal."
+  }
+]

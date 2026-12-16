@@ -15,7 +15,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/plantes")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "http://localhost:8080")
+//@CrossOrigin(origins = "http://localhost:8080")
 @SecurityRequirement(name = "bearerAuth")
 public class PlanteController {
 

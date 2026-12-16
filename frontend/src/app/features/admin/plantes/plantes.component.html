@@ -53,9 +53,8 @@
           <tr>
             <th>Nom</th>
             <th>Nom scientifique</th>
-            <th>Catégorie</th>
-            <th>Saison</th>
-            <th>Durée</th>
+            <th>Famille</th>
+            <th>Cycle végétatif</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -64,13 +63,12 @@
             <td>
               <div class="plant-name">
                 <div class="plant-icon"><ion-icon name="leaf-outline"></ion-icon></div>
-                <strong>{{ plante.nom }}</strong>
+                <strong>{{ plante.nomCommun }}</strong>
               </div>
             </td>
             <td><em>{{ plante.nomScientifique }}</em></td>
-            <td><span class="category-badge">{{ plante.categorie }}</span></td>
-            <td><span class="season-badge" [class.hivernage]="plante.saison === 'Hivernage'">{{ plante.saison }}</span></td>
-            <td>{{ plante.duree }} jours</td>
+            <td><span class="category-badge">{{ plante.famille }}</span></td>
+            <td>{{ plante.cycleVegetatif }} jours</td>
             <td>
               <div class="actions">
                 <button class="icon-button edit" (click)="ouvrirEdition(plante)"><ion-icon name="create-outline"></ion-icon></button>
@@ -79,7 +77,7 @@
             </td>
           </tr>
           <tr *ngIf="plantesFiltrees.length === 0">
-            <td colspan="6" class="empty-state">
+            <td colspan="5" class="empty-state">
               <ion-icon name="leaf-outline"></ion-icon>
               <h3>Aucune plante trouvée</h3>
               <p>Essayez de modifier votre recherche.</p>
@@ -105,27 +103,19 @@
         <form class="plant-form" (ngSubmit)="enregistrerPlante()">
           <div class="form-group">
             <label>Nom de la plante</label>
-            <input type="text" [(ngModel)]="formulaire.nom" name="nom" required>
+            <input type="text" [(ngModel)]="formulaire.nomCommun" name="nomCommun" required>
           </div>
           <div class="form-group">
             <label>Nom scientifique</label>
             <input type="text" [(ngModel)]="formulaire.nomScientifique" name="nomScientifique">
           </div>
           <div class="form-group">
-            <label>Catégorie</label>
-            <input type="text" [(ngModel)]="formulaire.categorie" name="categorie" required>
+            <label>Famille</label>
+            <input type="text" [(ngModel)]="formulaire.famille" name="famille" required>
           </div>
           <div class="form-group">
-            <label>Saison de culture</label>
-            <select [(ngModel)]="formulaire.saison" name="saison" required>
-              <option value="Hivernage">Hivernage</option>
-              <option value="Contre-saison">Contre-saison</option>
-              <option value="Toute l'année">Toute l'année</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Durée du cycle (jours)</label>
-            <input type="number" [(ngModel)]="formulaire.duree" name="duree" required>
+            <label>Cycle végétatif (jours)</label>
+            <input type="number" [(ngModel)]="formulaire.cycleVegetatif" name="cycleVegetatif" required>
           </div>
           <div class="form-group">
             <label>Description</label>
