@@ -1,5 +1,6 @@
 package com.projet.sunuagri.service;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
@@ -11,8 +12,9 @@ public class AssistantService {
 
     private final RestTemplate restTemplate = new RestTemplate();
 
-    private static final String OLLAMA_URL =
-            "http://localhost:11434/api/generate";
+    // ⚠️ URL configurable via variable d'environnement
+    @Value("${OLLAMA_URL:http://localhost:11434/api/generate}")
+    private String ollamaUrl;
 
     public String genererReponse(String message) {
 
@@ -48,7 +50,7 @@ public class AssistantService {
 
         ResponseEntity<Map> response =
                 restTemplate.postForEntity(
-                        OLLAMA_URL,
+                        ollamaUrl,
                         entity,
                         Map.class
                 );

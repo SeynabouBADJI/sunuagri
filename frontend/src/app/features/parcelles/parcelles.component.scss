@@ -766,3 +766,334 @@
   transform: none;
   box-shadow: none;
 }
+
+/* =========================================================
+   MODALE CARNET DE CHAMP (REFONTE)
+   ========================================================= */
+
+.carnet-modal {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 24px;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* HEADER */
+.carnet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--sa-border);
+}
+
+.carnet-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.carnet-header-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--sa-green-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carnet-header-icon ion-icon {
+  font-size: 22px;
+  color: var(--sa-green-dark);
+}
+
+.carnet-header h2 {
+  margin: 0 0 2px;
+  font-family: var(--sa-font-display);
+  font-size: 20px;
+  color: var(--sa-text);
+}
+
+.carnet-header p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--sa-text-muted);
+}
+
+.carnet-close {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  color: var(--sa-text-muted);
+  transition: background 0.2s ease;
+}
+
+.carnet-close:hover {
+  background: var(--sa-bg);
+}
+
+.carnet-close ion-icon {
+  font-size: 22px;
+}
+
+/* INFOS PARCELLE */
+.carnet-parcelle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 14px;
+  background: var(--sa-bg);
+  border-radius: 12px;
+}
+
+.parcelle-info-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sa-text);
+}
+
+.parcelle-info-item ion-icon {
+  font-size: 16px;
+  color: var(--sa-green);
+}
+
+/* SECTIONS */
+.carnet-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.carnet-section-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sa-text);
+}
+
+.carnet-section-title ion-icon {
+  font-size: 18px;
+  color: var(--sa-green);
+}
+
+.carnet-count {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--sa-green-light);
+  color: var(--sa-green-dark);
+}
+
+/* FORMULAIRE */
+.carnet-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.carnet-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.carnet-form-group label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sa-text-muted);
+}
+
+.carnet-form-group select,
+.carnet-form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid var(--sa-border);
+  border-radius: 10px;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--sa-text);
+  outline: none;
+}
+
+.carnet-form-group select:focus,
+.carnet-form-group textarea:focus {
+  border-color: var(--sa-green);
+  box-shadow: 0 0 0 3px rgba(47, 107, 79, 0.08);
+}
+
+.carnet-form-group textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+/* BOUTON SUBMIT */
+.carnet-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--sa-green);
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.carnet-submit:hover:not(:disabled) {
+  background: var(--sa-green-dark);
+  transform: translateY(-1px);
+}
+
+.carnet-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.carnet-cancel {
+  padding: 10px;
+  border: 1px solid var(--sa-border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--sa-text-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* HISTORIQUE */
+.carnet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.carnet-item {
+  padding: 14px;
+  background: var(--sa-bg);
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.carnet-item:hover {
+  border-color: var(--sa-border);
+}
+
+.carnet-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.carnet-item-type {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--sa-green-light);
+  color: var(--sa-green-dark);
+}
+
+.carnet-item-type.irrigation {
+  background: #e8eef8;
+  color: #3e68a7;
+}
+
+.carnet-item-type.traitement {
+  background: #fff3d9;
+  color: #a87926;
+}
+
+.carnet-item-type.recolte {
+  background: #f7e7df;
+  color: var(--sa-clay);
+}
+
+.carnet-item-date {
+  font-size: 11px;
+  color: var(--sa-text-muted);
+}
+
+.carnet-item-desc {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--sa-text);
+}
+
+.carnet-item-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.carnet-action {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.carnet-action ion-icon {
+  font-size: 16px;
+}
+
+.carnet-action.edit {
+  background: #edf3ff;
+  color: #3e68a7;
+}
+
+.carnet-action.delete {
+  background: #fff0ef;
+  color: #c34f46;
+}
+
+/* ÉTAT VIDE */
+.carnet-empty {
+  text-align: center;
+  padding: 30px 20px;
+  color: var(--sa-text-muted);
+}
+
+.carnet-empty ion-icon {
+  font-size: 36px;
+  color: var(--sa-green-light);
+  margin-bottom: 10px;
+}
+
+.carnet-empty p {
+  margin: 0;
+  font-size: 13px;
+}

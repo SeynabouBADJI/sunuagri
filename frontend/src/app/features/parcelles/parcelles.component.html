@@ -466,208 +466,134 @@
        MODALE CARNET DE CHAMP
        ===================================================== -->
 
-  <ion-modal
-    [isOpen]="carnetOuvert"
-    (didDismiss)="fermerCarnet()">
+  <ion-modal [isOpen]="carnetOuvert" (didDismiss)="fermerCarnet()">
+  <ng-template>
+    <div class="carnet-modal">
 
-    <ng-template>
-
-      <ion-header class="ion-no-border">
-
-        <ion-toolbar>
-
-          <ion-title>Carnet de champ</ion-title>
-
-          <ion-buttons slot="end">
-
-            <ion-button (click)="fermerCarnet()">
-
-              <ion-icon
-                name="close-outline"
-                slot="icon-only">
-              </ion-icon>
-
-            </ion-button>
-
-          </ion-buttons>
-
-        </ion-toolbar>
-
-      </ion-header>
-
-
-      <ion-content class="ion-padding">
-
-        <!-- INFORMATIONS DE LA PARCELLE -->
-        <div class="modal-intro">
-
-          <div class="modal-icon">
+      <!-- HEADER -->
+      <div class="carnet-header">
+        <div class="carnet-header-left">
+          <div class="carnet-header-icon">
             <ion-icon name="book-outline"></ion-icon>
           </div>
-
           <div>
+            <h2>Carnet de champ</h2>
+            <p>Suivi des activités de la parcelle</p>
+          </div>
+        </div>
+        <button type="button" class="carnet-close" (click)="fermerCarnet()">
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+      </div>
 
-            <h2>{{ parcelleSelectionnee?.nom }}</h2>
+      <!-- INFOS PARCELLE -->
+      <div class="carnet-parcelle" *ngIf="parcelleSelectionnee">
+        <div class="parcelle-info-item">
+          <ion-icon name="leaf-outline"></ion-icon>
+          <span>{{ parcelleSelectionnee.nom }}</span>
+        </div>
+        <div class="parcelle-info-item">
+          <ion-icon name="location-outline"></ion-icon>
+          <span>{{ parcelleSelectionnee.localisation }}</span>
+        </div>
+        <div class="parcelle-info-item" *ngIf="parcelleSelectionnee.culture">
+          <ion-icon name="nutrition-outline"></ion-icon>
+          <span>{{ parcelleSelectionnee.culture }}</span>
+        </div>
+      </div>
 
-            <p>{{ parcelleSelectionnee?.localisation }}</p>
+      <!-- FORMULAIRE -->
+      <div class="carnet-section">
+        <h3 class="carnet-section-title">
+          <ion-icon name="add-circle-outline"></ion-icon>
+          Nouvelle entrée
+        </h3>
 
-            <p *ngIf="parcelleSelectionnee">
-              {{ culturesActuelles(parcelleSelectionnee.id) }}
-            </p>
+        <form (ngSubmit)="validerEntree()" class="carnet-form">
 
+          <!-- TYPE -->
+          <div class="carnet-form-group">
+            <label>Type d'activité</label>
+            <select [(ngModel)]="nouveauType" name="typeEntree">
+              <option value="OBSERVATION">👁️ Observation</option>
+              <option value="IRRIGATION">💧 Irrigation</option>
+              <option value="TRAITEMENT">💊 Traitement</option>
+              <option value="RECOLTE">🌾 Récolte</option>
+            </select>
           </div>
 
-        </div>
-
-
-        <!-- FORMULAIRE D'ENTRÉE -->
-        <form (ngSubmit)="validerEntree()">
-
-          <ion-item>
-
-            <ion-select
-              label="Type d'activité"
-              labelPlacement="stacked"
-              name="typeEntree"
-              [(ngModel)]="nouveauType"
-              interface="popover">
-
-              <ion-select-option value="OBSERVATION">
-                Observation
-              </ion-select-option>
-
-              <ion-select-option value="IRRIGATION">
-                Irrigation
-              </ion-select-option>
-
-              <ion-select-option value="TRAITEMENT">
-                Traitement
-              </ion-select-option>
-
-              <ion-select-option value="RECOLTE">
-                Récolte
-              </ion-select-option>
-
-            </ion-select>
-
-          </ion-item>
-
-
-          <ion-item>
-
-            <ion-textarea
-              label="Description"
-              labelPlacement="stacked"
-              name="descriptionEntree"
+          <!-- DESCRIPTION -->
+          <div class="carnet-form-group">
+            <label>Description</label>
+            <textarea
               [(ngModel)]="nouvelleDescription"
-              placeholder="Décris tes activités dans cette parcelle..."
-              [autoGrow]="true"
-              required>
-            </ion-textarea>
+              name="descriptionEntree"
+              rows="3"
+              placeholder="Décris tes activités dans cette parcelle...">
+            </textarea>
+          </div>
 
-          </ion-item>
-
-
-          <ion-button
+          <!-- BOUTON -->
+          <button
             type="submit"
-            expand="block"
-            class="ion-margin-top"
+            class="carnet-submit"
             [disabled]="!nouvelleDescription.trim()">
-
-            <ion-icon
-              [name]="entreeEnEdition ? 'checkmark-outline' : 'add-outline'"
-              slot="start">
-            </ion-icon>
-
+            <ion-icon name="add-outline"></ion-icon>
             {{ entreeEnEdition ? 'Enregistrer les modifications' : 'Ajouter une entrée' }}
+          </button>
 
-          </ion-button>
-
-
-          <ion-button
+          <button
             *ngIf="entreeEnEdition"
             type="button"
-            expand="block"
-            fill="outline"
+            class="carnet-cancel"
             (click)="annulerEdition()">
-
             Annuler la modification
-
-          </ion-button>
+          </button>
 
         </form>
+      </div>
 
+      <!-- HISTORIQUE -->
+      <div class="carnet-section">
+        <h3 class="carnet-section-title">
+          <ion-icon name="time-outline"></ion-icon>
+          Historique
+          <span class="carnet-count">{{ entreesCarnet.length }}</span>
+        </h3>
 
-        <!-- HISTORIQUE -->
-        <ion-list class="ion-margin-top">
+        <div class="carnet-list" *ngIf="entreesCarnet.length > 0; else aucuneEntree">
 
-          <ion-list-header>
-            <ion-label>Historique des activités</ion-label>
-          </ion-list-header>
-
-          <ion-item *ngFor="let entree of entreesCarnet">
-
-            <ion-label>
-
-              <h3>{{ entree.type }}</h3>
-
-              <p>{{ entree.date }}</p>
-
-              <p>{{ entree.description }}</p>
-
-            </ion-label>
-
-            <ion-button
-              type="button"
-              fill="clear"
-              slot="end"
-              (click)="modifierEntree(entree)"
-              aria-label="Modifier l'entrée">
-
-              <ion-icon name="create-outline"></ion-icon>
-
-            </ion-button>
-
-            <ion-button
-              type="button"
-              fill="clear"
-              color="danger"
-              slot="end"
-              (click)="supprimerEntree(entree)"
-              aria-label="Supprimer l'entrée">
-
-              <ion-icon name="trash-outline"></ion-icon>
-
-            </ion-button>
-
-          </ion-item>
-
-        </ion-list>
-
-
-        <!-- CARNET VIDE -->
-        <div
-          *ngIf="!entreesCarnet.length"
-          class="empty-state ion-text-center ion-padding">
-
-          <div class="empty-icon">
-            <ion-icon name="book-outline"></ion-icon>
+          <div class="carnet-item" *ngFor="let entree of entreesCarnet">
+            <div class="carnet-item-header">
+              <span class="carnet-item-type" [ngClass]="entree.type.toLowerCase()">
+                {{ entree.type }}
+              </span>
+              <span class="carnet-item-date">{{ entree.date }}</span>
+            </div>
+            <p class="carnet-item-desc">{{ entree.description }}</p>
+            <div class="carnet-item-actions">
+              <button type="button" class="carnet-action edit" (click)="modifierEntree(entree)">
+                <ion-icon name="create-outline"></ion-icon>
+              </button>
+              <button type="button" class="carnet-action delete" (click)="supprimerEntree(entree)">
+                <ion-icon name="trash-outline"></ion-icon>
+              </button>
+            </div>
           </div>
-
-          <h3>Aucune activité enregistrée</h3>
-
-          <p>
-            Ajoute une observation, un arrosage, un traitement
-            ou une récolte pour commencer ton carnet.
-          </p>
 
         </div>
 
-      </ion-content>
+        <ng-template #aucuneEntree>
+          <div class="carnet-empty">
+            <ion-icon name="book-outline"></ion-icon>
+            <p>Aucune activité enregistrée pour l'instant.</p>
+          </div>
+        </ng-template>
+      </div>
 
-    </ng-template>
-
-  </ion-modal>
+    </div>
+  </ng-template>
+</ion-modal>
 
 </ion-content>
 ```

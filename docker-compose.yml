@@ -1,0 +1,79 @@
+version: '3.8'
+
+services:
+
+  # ===== BASE DE DONNÉES =====
+  postgres:
+    image: postgres:16-alpine
+    container_name: sunuagri-db
+    environment:
+      POSTGRES_DB: sunuagri_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: zeynab
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - sunuagri-network
+
+  # ===== BACKEND SPRING BOOT =====
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: sunuagri-backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/sunuagri_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: zeynab
+      SUNUAGRI_AI_URL: http://ai-service:8000
+      OLLAMA_URL: http://host.docker.internal:11434/api/generate  
+    extra_hosts:                              
+    - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - sunuagri-network
+
+  # ===== MICROSERVICE IA (FastAPI) =====
+  ai-service:
+    build:
+      context: ./model_ia
+      dockerfile: Dockerfile
+    container_name: sunuagri-ai
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    networks:
+      - sunuagri-network
+
+  # ===== FRONTEND ANGULAR =====
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: sunuagri-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - sunuagri-network
+
+volumes:
+  postgres_data:
+
+networks:
+  sunuagri-network:
+    driver: bridge

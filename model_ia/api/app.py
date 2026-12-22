@@ -12,9 +12,20 @@ import logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# MODEL_PATH = os.path.join(BASE_DIR, 'models', 'sunuagri_model.h5')
+# CLASSES_PATH = os.path.join(BASE_DIR, 'models', 'classes.txt')
+# En Docker, app.py est dans /app/app.py → BASE_DIR = /app
+# En local, app.py est dans model_ia/api/app.py → BASE_DIR = model_ia/
+# On utilise une variable d'environnement pour choisir, ou on détecte automatiquement
+if os.path.exists('/app/models/sunuagri_model.h5'):
+    BASE_DIR = '/app'
+else:
+    BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 MODEL_PATH = os.path.join(BASE_DIR, 'models', 'sunuagri_model.h5')
 CLASSES_PATH = os.path.join(BASE_DIR, 'models', 'classes.txt')
+
 IMG_SIZE = (224, 224)
 
 # ==================== CHARGEMENT DU MODÈLE ====================
