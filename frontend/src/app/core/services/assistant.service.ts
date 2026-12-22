@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, BehaviorSubject, tap, map } from 'rxjs';
 
 import { Message } from '../models/conversation.model';
+import { environment } from '../../../environments/environment';
 
 interface AssistantResponse {
   contenu: string;
@@ -12,9 +13,9 @@ interface AssistantResponse {
   providedIn: 'root'
 })
 export class AssistantService {
+    private readonly API_URL = `${environment.apiUrl}/assistant`;
 
-  private readonly API_URL =
-    'http://localhost:8080/api/assistant';
+
 
   private messagesSubject =
     new BehaviorSubject<Message[]>([

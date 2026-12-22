@@ -56,7 +56,8 @@ public class SecurityConfig {
                     "/api/maladies/**",
                     "/api/ai/**",
                     "/api/diagnostics/analyser" ,
-                     "/error"  
+                    "/api/assistant/**" ,         
+                    "/error"  
 
                 ).permitAll()
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
